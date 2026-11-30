@@ -2,6 +2,9 @@
   "allowDrafts": false,
   "validation": [
     {
+      "pathCondition": {
+        "metaData.submitIndividualTicketSelection": "goToSessionSelection"
+      },
       "requiredPaths": [
         "metaData.ticketCategory"
       ],

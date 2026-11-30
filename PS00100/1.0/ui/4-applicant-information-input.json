@@ -1,6 +1,9 @@
 {
   "validation": [
     {
+      "pathCondition": {
+        "metaData.submitApplicantInformationInput": "goToReservationOverview"
+      },
       "requiredPaths": [
         "data.applicantFullName",
         "data.applicantPhoneNumber",

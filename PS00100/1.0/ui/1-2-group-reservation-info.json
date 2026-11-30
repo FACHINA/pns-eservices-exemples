@@ -1,6 +1,9 @@
 {
   "validation": [
     {
+      "pathCondition": {
+        "metaData.submitGroupReservationInfo": "goToSessionSelection"
+      },
       "requiredPaths": [
         "data.groupName",
         "data.groupType",

@@ -1,6 +1,9 @@
 {
   "validation": [
     {
+      "pathCondition": {
+        "metaData.submitAttendeesInput": "goToApplicantInformationInput"
+      },
       "requiredPaths": [
         "data.attendees",
         "data.attendees.%i%.fullName"

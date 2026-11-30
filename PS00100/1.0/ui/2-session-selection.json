@@ -1,6 +1,20 @@
 {
   "validation": [
     {
+      "pathCondition": {
+        "metaData.submitSessionSelection": "goToApplicantInformationInput"
+      },
+      "requiredPaths": [
+        "data.session"
+      ],
+      "allowedPaths": [
+        "metaData.submitSessionSelection"
+      ]
+    },
+    {
+      "pathCondition": {
+        "metaData.submitSessionSelection": "goToAttendeesInput"
+      },
       "requiredPaths": [
         "data.session"
       ],

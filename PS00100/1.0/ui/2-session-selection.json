@@ -7,6 +7,18 @@
       "allowedPaths": [
         "metaData.submitSessionSelection"
       ]
+    },
+    {
+      "pathCondition": {
+        "metaData.submitSessionSelection": "returnToIndividualTicketSelection"
+      },
+      "requiredPaths": []
+    },
+    {
+      "pathCondition": {
+        "metaData.submitSessionSelection": "returnToGroupReservationInfo"
+      },
+      "requiredPaths": []
     }
   ],
   "steps": [

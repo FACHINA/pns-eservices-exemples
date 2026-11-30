@@ -5,6 +5,12 @@
         "data.attendees",
         "data.attendees.%i%.fullName"
       ]
+    },
+    {
+      "pathCondition": {
+        "metaData.submitAttendeesInput": "returnToSessionSelection"
+      },
+      "requiredPaths": []
     }
   ],
   "steps": [

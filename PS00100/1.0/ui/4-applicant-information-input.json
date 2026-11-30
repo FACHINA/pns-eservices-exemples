@@ -9,6 +9,18 @@
       "allowedPaths": [
         "metaData.submitApplicantInformationInput"
       ]
+    },
+    {
+      "pathCondition": {
+        "metaData.submitApplicantInformationInput": "returnToSessionSelection"
+      },
+      "requiredPaths": []
+    },
+    {
+      "pathCondition": {
+        "metaData.submitApplicantInformationInput": "returnToAttendeesInput"
+      },
+      "requiredPaths": []
     }
   ],
   "steps": [

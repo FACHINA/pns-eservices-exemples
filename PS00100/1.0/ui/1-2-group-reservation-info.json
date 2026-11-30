@@ -10,6 +10,12 @@
       "allowedPaths": [
         "metaData.submitGroupReservationInfo"
       ]
+    },
+    {
+      "pathCondition": {
+        "metaData.submitGroupReservationInfo": "returnToReservationTypeChoice"
+      },
+      "requiredPaths": []
     }
   ],
   "steps": [

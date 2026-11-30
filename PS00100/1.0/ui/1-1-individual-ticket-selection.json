@@ -8,12 +8,6 @@
       "allowedPaths": [
         "metaData.submitIndividualTicketSelection"
       ]
-    },
-    {
-      "pathCondition": {
-        "metaData.submitIndividualTicketSelection": "returnToReservationTypeChoice"
-      },
-      "requiredPaths": []
     }
   ],
   "steps": [

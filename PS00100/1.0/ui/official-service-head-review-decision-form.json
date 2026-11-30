@@ -1,0 +1,98 @@
+{
+  "allowDrafts": false,
+  "validation": [
+    {
+      "requiredPaths": [
+        "metaData.officialServiceHeadReviewDecision"
+      ],
+      "allowedPaths": [
+        "metaData.submit",
+        "metaData.officialServiceHeadReviewComment"
+      ]
+    },
+    {
+      "pathCondition": {
+        "metaData.officialServiceHeadReviewDecision": "RETURN_TO_CITIZEN"
+      },
+      "requiredPaths": [
+        "metaData.officialServiceHeadReviewDecision",
+        "metaData.officialServiceHeadReviewComment"
+      ],
+      "allowedPaths": [
+        "metaData.submit"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Review by the Head of Service",
+        "fr": "Examen par le Chef Service"
+      },
+      "rows": [
+        {
+          "fields": [
+            {
+              "type": "STATIC_RADIO_LIST",
+              "path": "metaData.officialServiceHeadReviewDecision",
+              "label": {
+                "en": "Decision:",
+                "fr": "Décision prise pour la réservation :"
+              },
+              "listValues": [
+                {
+                  "name": {
+                    "en": "Favourable (send to the technical team to issue the tickets)",
+                    "fr": "Favorable (Transmettre à l'Équipe Technique pour émission des billets)"
+                  },
+                  "id": "VALID_FOR_TREATMENT",
+                  "value": "VALID_FOR_TREATMENT"
+                },
+                {
+                  "name": {
+                    "en": "Return to applicant",
+                    "fr": "Retour au demandeur pour correction"
+                  },
+                  "id": "RETURN_TO_CITIZEN",
+                  "value": "RETURN_TO_CITIZEN"
+                }
+              ],
+              "itemIdPath": "id",
+              "children": [
+                {
+                  "type": "TEXT",
+                  "sourcePath": "name"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "TEXTAREA",
+              "path": "metaData.officialServiceHeadReviewComment",
+              "label": {
+                "en": "Comment (required if unfavourable)",
+                "fr": "Instructions ou motif (obligatoire si défavorable)"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submit",
+              "value": "submit",
+              "label": {
+                "en": "Submit",
+                "fr": "Soumettre"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

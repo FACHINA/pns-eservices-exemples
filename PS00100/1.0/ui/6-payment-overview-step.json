@@ -1,0 +1,194 @@
+{
+  "allowDrafts": false,
+  "validation": [
+    {
+      "requiredPaths": [],
+      "allowedPaths": [
+        "metaData.submitPaymentOverview"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Quote and payment",
+        "fr": "Devis et paiement"
+      },
+      "rows": [
+        {
+          "fields": [
+            {
+              "sourcePath": "metaData.reservationType",
+              "type": "SELECT",
+              "label": {
+                "en": "Reservation type",
+                "fr": "Type de réservation"
+              },
+              "listValues": [
+                {
+                  "label": {
+                    "en": "Individual ticket",
+                    "fr": "Billet individuel"
+                  },
+                  "value": "INDIVIDUAL"
+                },
+                {
+                  "label": {
+                    "en": "Group reservation (10 people or more)",
+                    "fr": "Réservation de groupe (10 personnes ou plus)"
+                  },
+                  "value": "GROUP"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "metaData.ticketCategory",
+              "type": "SELECT",
+              "label": {
+                "en": "Category",
+                "fr": "Catégorie"
+              },
+              "listValues": [
+                {
+                  "label": {
+                    "en": "Standard",
+                    "fr": "Standard"
+                  },
+                  "value": "STANDARD"
+                },
+                {
+                  "label": {
+                    "en": "VIP",
+                    "fr": "VIP"
+                  },
+                  "value": "VIP"
+                }
+              ]
+            },
+            {
+              "sourcePath": "data.session",
+              "type": "SELECT",
+              "label": {
+                "en": "Session",
+                "fr": "Séance"
+              },
+              "listValues": [
+                {
+                  "label": {
+                    "en": "Friday 11 June 2027 – 8 pm",
+                    "fr": "Vendredi 11 juin 2027 – 20 h"
+                  },
+                  "value": "SESSION_FRIDAY"
+                },
+                {
+                  "label": {
+                    "en": "Saturday 12 June 2027 – 8 pm",
+                    "fr": "Samedi 12 juin 2027 – 20 h"
+                  },
+                  "value": "SESSION_SATURDAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "GROUP"
+          },
+          "fields": [
+            {
+              "sourcePath": "data.groupName",
+              "type": "TEXT",
+              "label": {
+                "en": "Group",
+                "fr": "Groupe"
+              }
+            },
+            {
+              "sourcePath": "data.groupTicketCount",
+              "type": "TEXT",
+              "label": {
+                "en": "Number of tickets",
+                "fr": "Nombre de places"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "data.applicantFullName",
+              "type": "TEXT",
+              "label": {
+                "en": "Applicant",
+                "fr": "Demandeur"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "data.applicantPhoneNumber",
+              "type": "TEXT",
+              "label": {
+                "en": "Phone",
+                "fr": "Téléphone"
+              }
+            },
+            {
+              "sourcePath": "data.applicantEmail",
+              "type": "TEXT",
+              "label": {
+                "en": "Email",
+                "fr": "Email"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "metaData.applicationPaymentAmount",
+              "type": "TEXT",
+              "label": {
+                "en": "Quote amount (FCFA)",
+                "fr": "Montant du devis (FCFA)"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "metaData.officialServiceHeadEstimationComment",
+              "type": "TEXTAREA",
+              "label": {
+                "en": "Comment from the ticket office",
+                "fr": "Observations de la billetterie"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitPaymentOverview",
+              "value": "goToPayment",
+              "label": {
+                "en": "Pay",
+                "fr": "Payer"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

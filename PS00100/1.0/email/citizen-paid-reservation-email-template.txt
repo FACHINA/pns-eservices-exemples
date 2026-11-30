@@ -1,0 +1,9 @@
+Bonjour Monsieur / Madame ${data.applicantFullName},
+
+Nous avons bien reçu le paiement de votre réservation ${metaData._appRefId}.
+
+Vos billets seront émis puis envoyés à cette adresse après validation.
+
+Bien cordialement,
+
+Billetterie WeLove Eya

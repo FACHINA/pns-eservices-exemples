@@ -1,0 +1,9 @@
+Bonjour,
+
+La candidature ${metaData._appRefId} de ${data.firstName} ${data.lastName} est à traiter.
+
+Lien vers la candidature : <a href="${vars.officialPortalBaseUrl}/applications/${vars.applicationId}">${vars.officialPortalBaseUrl}/applications/${vars.applicationId}</a>
+
+Pièces de la candidature : <a href="${data.files.baseUrl}/api/portal/shared/files/${data.files.code}">Cliquez ici pour les télécharger</a>
+
+Cordialement

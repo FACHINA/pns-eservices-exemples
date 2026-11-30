@@ -1,0 +1,11 @@
+Bonjour Monsieur / Madame ${data.applicantFullName},
+
+Votre réservation ${metaData._appRefId} est validée. Vos billets nominatifs sont disponibles.
+
+<a href="${data.files.baseUrl}/api/portal/shared/files/${data.files.code}">Cliquez ici pour télécharger vos billets</a>
+
+Présentez le QR code de chaque billet à l'entrée, avec une pièce d'identité.
+
+À très bientôt à WeLove Eya !
+
+Billetterie WeLove Eya

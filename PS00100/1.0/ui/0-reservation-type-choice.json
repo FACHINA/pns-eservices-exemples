@@ -1,0 +1,84 @@
+{
+  "allowDrafts": false,
+  "validation": [
+    {
+      "requiredPaths": [
+        "metaData.reservationType"
+      ],
+      "allowedPaths": [
+        "metaData.submitReservationTypeChoice"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "WeLove Eya – Ticket reservation",
+        "fr": "WeLove Eya – Réservation de tickets"
+      },
+      "rows": [
+        {
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "Choose the type of reservation. Individual tickets are paid immediately; group reservations are paid after a quote.",
+                "fr": "Choisissez le type de réservation. Le billet individuel se paie immédiatement ; la réservation de groupe est payée après un devis."
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "STATIC_RADIO_LIST",
+              "path": "metaData.reservationType",
+              "label": {
+                "en": "Reservation type",
+                "fr": "Type de réservation"
+              },
+              "listValues": [
+                {
+                  "name": {
+                    "en": "Individual ticket",
+                    "fr": "Billet individuel"
+                  },
+                  "id": "INDIVIDUAL",
+                  "value": "INDIVIDUAL"
+                },
+                {
+                  "name": {
+                    "en": "Group reservation (10 people or more)",
+                    "fr": "Réservation de groupe (10 personnes ou plus)"
+                  },
+                  "id": "GROUP",
+                  "value": "GROUP"
+                }
+              ],
+              "itemIdPath": "id",
+              "children": [
+                {
+                  "type": "TEXT",
+                  "sourcePath": "name"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitReservationTypeChoice",
+              "value": "goToNext",
+              "label": {
+                "en": "Next",
+                "fr": "Suivant"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

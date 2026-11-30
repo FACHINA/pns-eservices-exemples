@@ -1,0 +1,44 @@
+{
+  "validation": [
+    { "requiredPaths": [], "allowedPaths": ["metaData.submitApplication"] }
+  ],
+  "steps": [
+    {
+      "title": { "en": "Summary", "fr": "Récapitulatif de la demande" },
+      "rows": [
+        {
+          "fields": [
+            { "sourcePath": "data.applicantFullName", "type": "TEXT", "label": { "en": "Full name", "fr": "Nom complet" } }
+          ]
+        },
+        {
+          "fields": [
+            { "sourcePath": "metaData.applicantPhoneNumber", "type": "TEXT", "label": { "en": "Phone", "fr": "Téléphone" } },
+            { "sourcePath": "data.applicantEmail", "type": "TEXT", "label": { "en": "Email", "fr": "Email" } }
+          ]
+        },
+        {
+          "fields": [
+            { "sourcePath": "metaData.purpose", "type": "TEXT", "label": { "en": "Purpose", "fr": "Motif" } }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "targetPath": "metaData.submitApplication",
+              "value": "returnToApplicantInput",
+              "type": "SUBMIT",
+              "label": { "en": "Back", "fr": "Retour" }
+            },
+            {
+              "targetPath": "metaData.submitApplication",
+              "value": "submit",
+              "type": "SUBMIT",
+              "label": { "en": "Submit", "fr": "Soumettre" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

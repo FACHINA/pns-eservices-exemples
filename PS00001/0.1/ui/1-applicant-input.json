@@ -1,0 +1,349 @@
+{
+  "validation": [
+    {
+      "requiredPaths": [
+        "data.position",
+        "data.lastName",
+        "data.firstName",
+        "data.npi",
+        "data.gender",
+        "data.birthDate",
+        "data.birthPlace",
+        "data.address.department",
+        "data.address.commune",
+        "data.address.district",
+        "data.phoneNumber",
+        "data.email",
+        "data.lastDiploma",
+        "data.experienceYears"
+      ],
+      "allowedPaths": [
+        "metaData.submitApplicantInput",
+        "data.address.house",
+        "data.currentPosition"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Application",
+        "fr": "Candidature"
+      },
+      "rows": [
+        {
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "Fields pre-filled from your profile can be corrected.",
+                "fr": "Les champs pré-remplis depuis votre profil peuvent être corrigés."
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "path": "data.position",
+              "type": "SELECT",
+              "label": {
+                "en": "Position applied for",
+                "fr": "Poste visé"
+              },
+              "listValues": [
+                {
+                  "label": {
+                    "en": "Software developer",
+                    "fr": "Développeur·se"
+                  },
+                  "value": "DEVELOPER"
+                },
+                {
+                  "label": {
+                    "en": "Network engineer",
+                    "fr": "Ingénieur·e réseau"
+                  },
+                  "value": "NETWORK_ENGINEER"
+                },
+                {
+                  "label": {
+                    "en": "Project manager",
+                    "fr": "Chef·fe de projet"
+                  },
+                  "value": "PROJECT_MANAGER"
+                },
+                {
+                  "label": {
+                    "en": "Other",
+                    "fr": "Autre"
+                  },
+                  "value": "OTHER"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "***Identity***",
+                "fr": "***Identité***"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "path": "data.lastName",
+              "type": "TEXT",
+              "label": {
+                "en": "Last name",
+                "fr": "Nom"
+              }
+            },
+            {
+              "path": "data.firstName",
+              "type": "TEXT",
+              "label": {
+                "en": "First name(s)",
+                "fr": "Prénom(s)"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "path": "data.npi",
+              "type": "TEXT",
+              "label": {
+                "en": "NPI",
+                "fr": "NPI"
+              }
+            },
+            {
+              "path": "data.gender",
+              "type": "SELECT",
+              "label": {
+                "en": "Gender",
+                "fr": "Sexe"
+              },
+              "listValues": [
+                {
+                  "label": {
+                    "en": "Male",
+                    "fr": "Masculin"
+                  },
+                  "value": "M"
+                },
+                {
+                  "label": {
+                    "en": "Female",
+                    "fr": "Féminin"
+                  },
+                  "value": "F"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "path": "data.birthDate",
+              "type": "DATE",
+              "label": {
+                "en": "Date of birth",
+                "fr": "Date de naissance"
+              }
+            },
+            {
+              "path": "data.birthPlace",
+              "type": "TEXT",
+              "label": {
+                "en": "Place of birth",
+                "fr": "Lieu de naissance"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "***Address and contact***",
+                "fr": "***Adresse et contact***"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "path": "data.address.department",
+              "type": "TEXT",
+              "label": {
+                "en": "Department",
+                "fr": "Département"
+              }
+            },
+            {
+              "path": "data.address.commune",
+              "type": "TEXT",
+              "label": {
+                "en": "Town",
+                "fr": "Commune"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "path": "data.address.district",
+              "type": "TEXT",
+              "label": {
+                "en": "District or village",
+                "fr": "Quartier ou village"
+              }
+            },
+            {
+              "path": "data.address.house",
+              "type": "TEXT",
+              "label": {
+                "en": "Block / house (optional)",
+                "fr": "Carré / maison (facultatif)"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "path": "data.phoneNumber",
+              "type": "TEXT",
+              "label": {
+                "en": "Phone (e.g. 0197000000)",
+                "fr": "Téléphone (exemple : 0197000000)"
+              }
+            },
+            {
+              "path": "data.email",
+              "type": "EMAIL",
+              "label": {
+                "en": "Email",
+                "fr": "Email"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "***Background***",
+                "fr": "***Parcours***"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "path": "data.lastDiploma",
+              "type": "SELECT",
+              "label": {
+                "en": "Highest diploma",
+                "fr": "Dernier diplôme"
+              },
+              "listValues": [
+                {
+                  "label": {
+                    "en": "High school diploma",
+                    "fr": "Baccalauréat"
+                  },
+                  "value": "BAC"
+                },
+                {
+                  "label": {
+                    "en": "Bachelor's degree",
+                    "fr": "Licence"
+                  },
+                  "value": "LICENCE"
+                },
+                {
+                  "label": {
+                    "en": "Master's degree",
+                    "fr": "Master"
+                  },
+                  "value": "MASTER"
+                },
+                {
+                  "label": {
+                    "en": "Doctorate",
+                    "fr": "Doctorat"
+                  },
+                  "value": "DOCTORAT"
+                }
+              ]
+            },
+            {
+              "path": "data.experienceYears",
+              "type": "NUMBER",
+              "label": {
+                "en": "Years of experience",
+                "fr": "Nombre d'années d'expérience"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "path": "data.currentPosition",
+              "type": "TEXT",
+              "label": {
+                "en": "Current position (optional)",
+                "fr": "Poste actuel (facultatif)"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "FILE_UPLOAD",
+              "uploadId": "cv",
+              "fileSizeLimit": "5 MB",
+              "minFileCount": 1,
+              "maxFileCount": 1,
+              "label": {
+                "en": "Resume (PDF)",
+                "fr": "CV (PDF)"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitApplicantInput",
+              "value": "goToApplicationOverview",
+              "label": {
+                "en": "Next",
+                "fr": "Suivant"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

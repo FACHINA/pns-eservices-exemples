@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <style>
+    body { font-family: Arial, sans-serif; font-size: 11pt; word-wrap: break-word; }
+    h1 { text-align: center; font-size: 16pt; }
+    table { width: 100%; border-collapse: collapse; }
+    td { border: 1px solid #999; padding: 6px; vertical-align: top; }
+    td.label { width: 40%; }
+    td.value { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>PRÉVALIDATION DE LA CANDIDATURE</h1>
+  <table>
+    <tr><td class="label">Numéro de suivi</td><td class="value">{{ _meta._appRefId | default('') }}</td></tr>
+    <tr><td class="label">Candidat</td><td class="value">{{ firstName | default('') }} {{ lastName | default('') }}</td></tr>
+    <tr><td class="label">Décision</td><td class="value">
+      {% if _meta.officialPrevalidationDecision == 'ACCEPT' %}Accepter la candidature
+      {% elseif _meta.officialPrevalidationDecision == 'RETURN_TO_CITIZEN' %}Renvoyer au candidat pour modification
+      {% elseif _meta.officialPrevalidationDecision == 'REJECT' %}Rejeter la candidature
+      {% elseif _meta.officialPrevalidationDecision == 'REGENERATE_SUMMARY' %}Régénérer le récapitulatif de la candidature
+      {% else %}{{ _meta.officialPrevalidationDecision | default('') }}{% endif %}
+    </td></tr>
+    <tr><td class="label">Commentaire</td><td class="value">{{ _meta._comment | default('') }}</td></tr>
+    <tr><td class="label">Date</td><td class="value">{{ _generatedAt | date("d/m/Y H:i") }}</td></tr>
+  </table>
+</body>
+</html>

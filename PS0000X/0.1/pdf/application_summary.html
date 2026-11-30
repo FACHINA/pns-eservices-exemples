@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <style>
+    body { font-family: Arial, sans-serif; word-wrap: break-word; }
+    table { width: 100%; border-collapse: collapse; }
+    td { border: 1px solid #333; padding: 6px; }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center">RÉCAPITULATIF DE LA DEMANDE</h1>
+  <table>
+    <tr><td><b>Numéro de la demande</b></td><td>{{ _meta._appRefId | default('') }}</td></tr>
+    <tr><td><b>Nom complet</b></td><td>{{ applicantFullName | default('') }}</td></tr>
+    <tr><td><b>Email</b></td><td>{{ applicantEmail | default('') }}</td></tr>
+    <tr><td><b>Téléphone</b></td><td>{{ _meta.applicantPhoneNumber | default('') }}</td></tr>
+    <tr><td><b>Motif</b></td><td>{{ _meta.purpose | default('') }}</td></tr>
+    <tr><td><b>Date</b></td><td>{{ _generatedAt | date("d/m/Y H:i") }}</td></tr>
+  </table>
+</body>
+</html>

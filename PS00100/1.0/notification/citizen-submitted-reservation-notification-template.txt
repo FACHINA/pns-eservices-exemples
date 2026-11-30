@@ -1,0 +1,2 @@
+Votre réservation WeLove Eya a bien été enregistrée. Référence : ${metaData._appRefId}.
+Billetterie WeLove Eya

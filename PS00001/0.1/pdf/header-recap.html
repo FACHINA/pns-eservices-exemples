@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <script>
+    // Affiche l'en-tête sur la première page uniquement.
+    function showOnFirstPage() {
+      var vars = {};
+      var pairs = document.location.search.substring(1).split("&");
+      for (var i = 0; i < pairs.length; i++) {
+        var kv = pairs[i].split("=", 2);
+        vars[kv[0]] = unescape(kv[1]);
+      }
+      if (vars.page == 1) {
+        document.getElementById("header-first-page").style.display = "block";
+      }
+    }
+  </script>
+  <style>
+    body { font-family: Arial, sans-serif; font-size: 10pt; margin: 0; padding: 0; }
+    #header-first-page { display: none; }
+    .header { display: table; width: 100%; }
+    .logo, .contact { display: table-cell; vertical-align: top; }
+    .logo { font-size: 14pt; font-weight: bold; }
+    .contact { text-align: right; }
+  </style>
+</head>
+<body onload="showOnFirstPage()">
+  <div id="header-first-page">
+    <div class="header">
+      <!-- Remplacez ce bloc par le logo de votre structure : <img src="data:image/png;base64,…" style="height: 70pt" /> -->
+      <div class="logo">NOM DE VOTRE STRUCTURE</div>
+      <div class="contact">
+        <div>Adresse postale</div>
+        <div>Tél. : +229 00 00 00 00</div>
+        <div>contact@example.com</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,996 @@
+{
+  "serviceId": "PS00100",
+  "serviceVersion": "1.0",
+  "stages": {
+    "start": {
+      "type": "start",
+      "shortTitle": {
+        "en": "STARTED",
+        "fr": "DÉBUT"
+      },
+      "title": {
+        "en": "Reservation started",
+        "fr": "Réservation initiée"
+      },
+      "pathTitle": {
+        "en": "Continue the reservation",
+        "fr": "Poursuivre la réservation"
+      },
+      "permissions": {
+        "type": "meta-array",
+        "actor": "CITIZEN",
+        "metaPathToArray": [
+          "citizen"
+        ]
+      },
+      "transitions": {
+        "type": "single",
+        "nextStage": "prefill-applicant-contact"
+      }
+    },
+    "prefill-applicant-contact": {
+      "type": "person-data",
+      "npiSource": "metaData.citizen.0",
+      "required": false,
+      "dataPoints": {
+        "email": "data.applicantEmail",
+        "phone_number": "data.applicantPhoneNumber"
+      },
+      "transitions": {
+        "type": "single",
+        "nextStage": "reservation-type-choice"
+      }
+    },
+    "reservation-type-choice": {
+      "type": "ui",
+      "uiConfiguration": "0-reservation-type-choice.json",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "reservationType"
+        ],
+        "map": {
+          "INDIVIDUAL": "individual-ticket-selection",
+          "GROUP": "group-reservation-info"
+        },
+        "onStageException": {}
+      }
+    },
+    "individual-ticket-selection": {
+      "type": "ui",
+      "uiConfiguration": "1-1-individual-ticket-selection.json",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "submitIndividualTicketSelection"
+        ],
+        "map": {
+          "goToSessionSelection": "route-ticket-price",
+          "returnToReservationTypeChoice": "reservation-type-choice"
+        },
+        "onStageException": {}
+      }
+    },
+    "route-ticket-price": {
+      "type": "hardcoded-data",
+      "writeData": {
+        "metaData": {},
+        "data": {}
+      },
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "ticketCategory"
+        ],
+        "map": {
+          "STANDARD": "set-price-standard",
+          "VIP": "set-price-vip"
+        },
+        "onStageException": {}
+      }
+    },
+    "set-price-standard": {
+      "type": "hardcoded-data",
+      "writeData": {
+        "metaData": {
+          "applicationPaymentAmount": 5000
+        },
+        "data": {}
+      },
+      "transitions": {
+        "type": "single",
+        "nextStage": "session-selection"
+      }
+    },
+    "set-price-vip": {
+      "type": "hardcoded-data",
+      "writeData": {
+        "metaData": {
+          "applicationPaymentAmount": 15000
+        },
+        "data": {}
+      },
+      "transitions": {
+        "type": "single",
+        "nextStage": "session-selection"
+      }
+    },
+    "group-reservation-info": {
+      "type": "ui",
+      "uiConfiguration": "1-2-group-reservation-info.json",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "submitGroupReservationInfo"
+        ],
+        "map": {
+          "goToSessionSelection": "session-selection",
+          "returnToReservationTypeChoice": "reservation-type-choice"
+        },
+        "onStageException": {}
+      }
+    },
+    "session-selection": {
+      "type": "ui",
+      "uiConfiguration": "2-session-selection.json",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "submitSessionSelection"
+        ],
+        "map": {
+          "goToApplicantInformationInput": "applicant-information-input",
+          "goToAttendeesInput": "attendees-input",
+          "returnToIndividualTicketSelection": "individual-ticket-selection",
+          "returnToGroupReservationInfo": "group-reservation-info"
+        },
+        "onStageException": {}
+      }
+    },
+    "attendees-input": {
+      "type": "ui",
+      "uiConfiguration": "3-attendees-input.json",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "submitAttendeesInput"
+        ],
+        "map": {
+          "goToApplicantInformationInput": "applicant-information-input",
+          "returnToSessionSelection": "session-selection"
+        },
+        "onStageException": {}
+      }
+    },
+    "applicant-information-input": {
+      "type": "ui",
+      "uiConfiguration": "4-applicant-information-input.json",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "submitApplicantInformationInput"
+        ],
+        "map": {
+          "goToReservationOverview": "reservation-overview",
+          "returnToSessionSelection": "session-selection",
+          "returnToAttendeesInput": "attendees-input"
+        },
+        "onStageException": {}
+      }
+    },
+    "reservation-overview": {
+      "type": "ui",
+      "uiConfiguration": "5-reservation-overview-step.json",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "submitReservation"
+        ],
+        "map": {
+          "goToPaymentProcess": "payment-fedapay",
+          "setPaymentToFalse": "set-payment-false",
+          "returnToApplicantInformationInput": "applicant-information-input"
+        },
+        "onStageException": {}
+      }
+    },
+    "payment-fedapay": {
+      "type": "genericpayment",
+      "provider": "fedapay",
+      "dynamicAmount": "metaData.applicationPaymentAmount",
+      "sandbox": true,
+      "publicKey": "pk_sandbox_XXXXXXXX",
+      "privateKey": "sk_sandbox_XXXXXXXX",
+      "secret": "sk_sandbox_XXXXXXXX",
+      "transitions": {
+        "type": "single",
+        "nextStage": "set-payment-true",
+        "onStageException": {
+          "PAYMENT_FAILED": "payment-fedapay"
+        }
+      }
+    },
+    "set-payment-true": {
+      "type": "hardcoded-data",
+      "writeData": {
+        "metaData": {
+          "paymentStatus": "PAID"
+        },
+        "data": {}
+      },
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "reservationType"
+        ],
+        "map": {
+          "INDIVIDUAL": "generate-reservation-summary",
+          "GROUP": "generate-paid-reservation-summary"
+        },
+        "onStageException": {}
+      }
+    },
+    "set-payment-false": {
+      "type": "hardcoded-data",
+      "writeData": {
+        "metaData": {
+          "paymentStatus": "NOT_PAID"
+        },
+        "data": {}
+      },
+      "transitions": {
+        "type": "single",
+        "nextStage": "generate-reservation-summary"
+      }
+    },
+    "generate-reservation-summary": {
+      "type": "gen-document",
+      "template": "reservation_summary.html",
+      "fileName": "recapitulatif_reservation.pdf",
+      "transitions": {
+        "type": "single",
+        "nextStage": "share-files"
+      }
+    },
+    "share-files": {
+      "type": "share-files",
+      "codePath": "data.files.code",
+      "baseUrlPath": "data.files.baseUrl",
+      "fileNamePath": "data.files.name",
+      "zipFileName": "Reservation_WeLove_Eya_${metaData._appRefId}.zip",
+      "transitions": {
+        "type": "single",
+        "nextStage": "citizen-submitted-notification"
+      }
+    },
+    "citizen-submitted-notification": {
+      "type": "notification",
+      "template": "citizen-submitted-reservation-notification-template.txt",
+      "targetType": "path-to-npi",
+      "target": "metaData.citizen.0",
+      "transitions": {
+        "type": "single",
+        "nextStage": "citizen-submitted-reservation-email"
+      }
+    },
+    "citizen-submitted-reservation-email": {
+      "type": "email",
+      "bodyTemplatePath": "citizen-submitted-reservation-email-template.txt",
+      "targetType": "path-to-email",
+      "targetPath": "data.applicantEmail",
+      "subjectTemplate": "WeLove Eya – Réservation ${metaData._appRefId} reçue",
+      "transitions": {
+        "type": "single",
+        "nextStage": "official-new-reservation-email"
+      }
+    },
+    "official-new-reservation-email": {
+      "type": "email",
+      "bodyTemplatePath": "official-reservation-to-process-email-template.txt",
+      "targetType": "email-file",
+      "targetsFile": "official-emails.txt",
+      "subjectTemplate": "WeLove Eya – Réservation ${metaData._appRefId} à traiter",
+      "transitions": {
+        "type": "single",
+        "nextStage": "REQUESTED"
+      }
+    },
+    "REQUESTED": {
+      "type": "main",
+      "shortTitle": {
+        "en": "TICKETING SERVICE",
+        "fr": "SERVICE BILLETTERIE"
+      },
+      "title": {
+        "en": "Reservation submitted",
+        "fr": "Réservation soumise"
+      },
+      "flags": [],
+      "transitions": [
+        {
+          "id": "TICKETING_SERVICE_ANALYSIS",
+          "nextStage": "clear-ticketing-service-decision",
+          "title": {
+            "en": "Analyse the reservation",
+            "fr": "Cliquer pour continuer (Analyse par le Service Billetterie)"
+          },
+          "resultMainStages": [
+            "ANALYSED_FOR_ESTIMATION",
+            "ANALYSED_FOR_REVIEW",
+            "WAITING_FOR_UPDATE"
+          ],
+          "permissions": {
+            "type": "hardcoded-array",
+            "actor": "OFFICIAL",
+            "array": [
+              "GRP_ACC_ASIN_SB",
+              "GRP_ACC_ALL"
+            ]
+          }
+        }
+      ]
+    },
+    "UPDATED": {
+      "type": "main",
+      "shortTitle": {
+        "en": "TICKETING SERVICE",
+        "fr": "SERVICE BILLETTERIE"
+      },
+      "title": {
+        "en": "Reservation updated by the applicant",
+        "fr": "Réservation mise à jour par le demandeur"
+      },
+      "flags": [],
+      "transitions": [
+        {
+          "id": "TICKETING_SERVICE_ANALYSIS_UPDATED",
+          "nextStage": "clear-ticketing-service-decision",
+          "title": {
+            "en": "Analyse the updated reservation",
+            "fr": "Cliquer pour continuer (Analyse par le Service Billetterie)"
+          },
+          "resultMainStages": [
+            "ANALYSED_FOR_ESTIMATION",
+            "ANALYSED_FOR_REVIEW",
+            "WAITING_FOR_UPDATE"
+          ],
+          "permissions": {
+            "type": "hardcoded-array",
+            "actor": "OFFICIAL",
+            "array": [
+              "GRP_ACC_ASIN_SB",
+              "GRP_ACC_ALL"
+            ]
+          }
+        }
+      ]
+    },
+    "PAID": {
+      "type": "main",
+      "shortTitle": {
+        "en": "TICKETING SERVICE",
+        "fr": "SERVICE BILLETTERIE"
+      },
+      "title": {
+        "en": "Quote paid by the applicant",
+        "fr": "Devis payé par le demandeur"
+      },
+      "flags": [],
+      "transitions": [
+        {
+          "id": "TICKETING_SERVICE_ANALYSIS_PAID",
+          "nextStage": "clear-ticketing-service-decision",
+          "title": {
+            "en": "Check the payment",
+            "fr": "Cliquer pour continuer (Vérification par le Service Billetterie)"
+          },
+          "resultMainStages": [
+            "ANALYSED_FOR_ESTIMATION",
+            "ANALYSED_FOR_REVIEW",
+            "WAITING_FOR_UPDATE"
+          ],
+          "permissions": {
+            "type": "hardcoded-array",
+            "actor": "OFFICIAL",
+            "array": [
+              "GRP_ACC_ASIN_SB",
+              "GRP_ACC_ALL"
+            ]
+          }
+        }
+      ]
+    },
+    "ANALYSED_FOR_ESTIMATION": {
+      "type": "main",
+      "shortTitle": {
+        "en": "HEAD OF SERVICE",
+        "fr": "CHEF SERVICE"
+      },
+      "title": {
+        "en": "Analysed by the ticketing service, quote to be drawn up",
+        "fr": "Analysée par le Service Billetterie, devis à établir"
+      },
+      "flags": [],
+      "transitions": [
+        {
+          "id": "SERVICE_HEAD_ESTIMATION",
+          "nextStage": "official-service-head-estimation-decision",
+          "title": {
+            "en": "Draw up the quote",
+            "fr": "Cliquer pour continuer (Devis par le Chef Service)"
+          },
+          "resultMainStages": [
+            "WAITING_FOR_PAYMENT",
+            "WAITING_FOR_UPDATE",
+            "REJECTED"
+          ],
+          "permissions": {
+            "type": "hardcoded-array",
+            "actor": "OFFICIAL",
+            "array": [
+              "GRP_ACC_ASIN_CS",
+              "GRP_ACC_ASIN_CS_UPDATE",
+              "GRP_ACC_ALL"
+            ]
+          }
+        }
+      ]
+    },
+    "WAITING_FOR_PAYMENT": {
+      "type": "main",
+      "shortTitle": {
+        "en": "WAITING FOR APPLICANT",
+        "fr": "ATTENTE USAGER"
+      },
+      "title": {
+        "en": "Waiting for payment of the quote",
+        "fr": "En attente du paiement du devis"
+      },
+      "flags": [],
+      "transitions": [
+        {
+          "id": "CITIZEN_PAYMENT",
+          "nextStage": "payment-overview",
+          "title": {
+            "en": "Pay the quote",
+            "fr": "Cliquer pour payer le devis"
+          },
+          "resultMainStages": [
+            "PAID",
+            "REQUESTED"
+          ],
+          "permissions": {
+            "type": "meta-array",
+            "actor": "CITIZEN",
+            "metaPathToArray": [
+              "citizen"
+            ]
+          }
+        }
+      ]
+    },
+    "ANALYSED_FOR_REVIEW": {
+      "type": "main",
+      "shortTitle": {
+        "en": "HEAD OF SERVICE",
+        "fr": "CHEF SERVICE"
+      },
+      "title": {
+        "en": "Analysed by the ticketing service, to be reviewed",
+        "fr": "Analysée par le Service Billetterie, à examiner"
+      },
+      "flags": [],
+      "transitions": [
+        {
+          "id": "SERVICE_HEAD_REVIEW",
+          "nextStage": "official-service-head-review-decision",
+          "title": {
+            "en": "Review the reservation",
+            "fr": "Cliquer pour continuer (Examen par le Chef Service)"
+          },
+          "resultMainStages": [
+            "REVIEWED",
+            "WAITING_FOR_UPDATE"
+          ],
+          "permissions": {
+            "type": "hardcoded-array",
+            "actor": "OFFICIAL",
+            "array": [
+              "GRP_ACC_ASIN_CS",
+              "GRP_ACC_ASIN_CS_UPDATE",
+              "GRP_ACC_ALL"
+            ]
+          }
+        }
+      ]
+    },
+    "REVIEWED": {
+      "type": "main",
+      "shortTitle": {
+        "en": "TECHNICAL TEAM",
+        "fr": "ÉQUIPE TECHNIQUE"
+      },
+      "title": {
+        "en": "Reviewed by the Head of Service, tickets to be issued",
+        "fr": "Examinée par le Chef Service, billets à émettre"
+      },
+      "flags": [],
+      "transitions": [
+        {
+          "id": "TECHNICIAN_TREATMENT",
+          "nextStage": "official-technician-decision",
+          "title": {
+            "en": "Issue the tickets",
+            "fr": "Cliquer pour continuer (Émission des billets)"
+          },
+          "resultMainStages": [
+            "TREATED"
+          ],
+          "permissions": {
+            "type": "hardcoded-array",
+            "actor": "OFFICIAL",
+            "array": [
+              "GRP_ACC_ASIN_ET",
+              "GRP_ACC_ALL"
+            ]
+          }
+        }
+      ]
+    },
+    "TREATED": {
+      "type": "main",
+      "shortTitle": {
+        "en": "HEAD OF SERVICE",
+        "fr": "CHEF SERVICE"
+      },
+      "title": {
+        "en": "Tickets issued, to be controlled",
+        "fr": "Billets émis, à contrôler"
+      },
+      "flags": [],
+      "transitions": [
+        {
+          "id": "SERVICE_HEAD_CONTROL",
+          "nextStage": "official-service-head-control-decision",
+          "title": {
+            "en": "Control the tickets",
+            "fr": "Cliquer pour continuer (Contrôle par le Chef Service)"
+          },
+          "resultMainStages": [
+            "CONTROLLED",
+            "REVIEWED"
+          ],
+          "permissions": {
+            "type": "hardcoded-array",
+            "actor": "OFFICIAL",
+            "array": [
+              "GRP_ACC_ASIN_CS",
+              "GRP_ACC_ASIN_CS_UPDATE",
+              "GRP_ACC_ALL"
+            ]
+          }
+        }
+      ]
+    },
+    "CONTROLLED": {
+      "type": "main",
+      "shortTitle": {
+        "en": "MANAGEMENT",
+        "fr": "DIRECTION"
+      },
+      "title": {
+        "en": "Controlled by the Head of Service, to be approved",
+        "fr": "Contrôlée par le Chef Service, à valider"
+      },
+      "flags": [],
+      "transitions": [
+        {
+          "id": "DIRECTION_DECISION",
+          "nextStage": "official-direction-decision",
+          "title": {
+            "en": "Approve the reservation",
+            "fr": "Cliquer pour continuer (Décision de la Direction)"
+          },
+          "resultMainStages": [
+            "APPROVED",
+            "TREATED",
+            "REJECTED"
+          ],
+          "permissions": {
+            "type": "hardcoded-array",
+            "actor": "OFFICIAL",
+            "array": [
+              "GRP_ACC_ASIN_DG",
+              "GRP_ACC_ALL"
+            ]
+          }
+        }
+      ]
+    },
+    "WAITING_FOR_UPDATE": {
+      "type": "main",
+      "shortTitle": {
+        "en": "WAITING FOR APPLICANT",
+        "fr": "ATTENTE USAGER"
+      },
+      "title": {
+        "en": "Waiting for update by the applicant",
+        "fr": "En attente de mise à jour par le demandeur"
+      },
+      "flags": [],
+      "transitions": [
+        {
+          "id": "CITIZEN_UPDATE",
+          "nextStage": "reservation-update-initial-step",
+          "title": {
+            "en": "Click to update the reservation",
+            "fr": "Cliquer pour mettre à jour la réservation"
+          },
+          "resultMainStages": [
+            "UPDATED"
+          ],
+          "permissions": {
+            "type": "meta-array",
+            "actor": "CITIZEN",
+            "metaPathToArray": [
+              "citizen"
+            ]
+          }
+        }
+      ]
+    },
+    "APPROVED": {
+      "type": "main",
+      "shortTitle": {
+        "en": "APPROVED",
+        "fr": "APPROUVÉE"
+      },
+      "title": {
+        "en": "Reservation approved, tickets sent",
+        "fr": "Réservation approuvée, billets envoyés"
+      },
+      "flags": [
+        "final",
+        "accept"
+      ],
+      "transitions": []
+    },
+    "REJECTED": {
+      "type": "main",
+      "shortTitle": {
+        "en": "REJECTED",
+        "fr": "REJETÉE"
+      },
+      "title": {
+        "en": "Reservation rejected",
+        "fr": "Réservation rejetée"
+      },
+      "flags": [
+        "final",
+        "reject"
+      ],
+      "transitions": []
+    },
+    "clear-ticketing-service-decision": {
+      "type": "blacklist",
+      "blacklist": [
+        "metaData.officialTicketingServiceDecision",
+        "metaData.officialTicketingServiceComment"
+      ],
+      "transitions": {
+        "type": "single",
+        "nextStage": "official-ticketing-service-decision"
+      }
+    },
+    "official-ticketing-service-decision": {
+      "type": "ui",
+      "uiConfiguration": "official-ticketing-service-decision-form.json",
+      "transitions": {
+        "type": "single",
+        "nextStage": "generate-ticketing-service-summary"
+      }
+    },
+    "generate-ticketing-service-summary": {
+      "type": "gen-document",
+      "template": "official_treatment_summary.html",
+      "fileName": "analyse_service_billetterie.pdf",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "officialTicketingServiceDecision"
+        ],
+        "map": {
+          "VALID_FOR_ESTIMATION": "ANALYSED_FOR_ESTIMATION",
+          "VALID_FOR_REVIEW": "ANALYSED_FOR_REVIEW",
+          "RETURN_TO_CITIZEN": "citizen-returned-reservation-email"
+        },
+        "onStageException": {}
+      }
+    },
+    "official-service-head-estimation-decision": {
+      "type": "ui",
+      "uiConfiguration": "official-service-head-estimation-decision-form.json",
+      "transitions": {
+        "type": "single",
+        "nextStage": "generate-service-head-estimation-summary"
+      }
+    },
+    "generate-service-head-estimation-summary": {
+      "type": "gen-document",
+      "template": "official_treatment_summary.html",
+      "fileName": "devis_chef_service.pdf",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "officialServiceHeadEstimationDecision"
+        ],
+        "map": {
+          "VALID_FOR_PAYMENT": "citizen-payment-request-email",
+          "RETURN_TO_CITIZEN": "citizen-returned-reservation-email",
+          "REJECT": "citizen-rejected-reservation-email"
+        },
+        "onStageException": {}
+      }
+    },
+    "citizen-payment-request-email": {
+      "type": "email",
+      "bodyTemplatePath": "citizen-payment-request-email-template.txt",
+      "targetType": "path-to-email",
+      "targetPath": "data.applicantEmail",
+      "subjectTemplate": "WeLove Eya – Devis de la réservation ${metaData._appRefId}",
+      "transitions": {
+        "type": "single",
+        "nextStage": "WAITING_FOR_PAYMENT"
+      }
+    },
+    "payment-overview": {
+      "type": "ui",
+      "uiConfiguration": "6-payment-overview-step.json",
+      "transitions": {
+        "type": "single",
+        "nextStage": "payment-fedapay"
+      }
+    },
+    "generate-paid-reservation-summary": {
+      "type": "gen-document",
+      "template": "reservation_summary.html",
+      "fileName": "recapitulatif_reservation_payee.pdf",
+      "transitions": {
+        "type": "single",
+        "nextStage": "citizen-paid-reservation-email"
+      }
+    },
+    "citizen-paid-reservation-email": {
+      "type": "email",
+      "bodyTemplatePath": "citizen-paid-reservation-email-template.txt",
+      "targetType": "path-to-email",
+      "targetPath": "data.applicantEmail",
+      "subjectTemplate": "WeLove Eya – Paiement de la réservation ${metaData._appRefId} confirmé",
+      "transitions": {
+        "type": "single",
+        "nextStage": "PAID"
+      }
+    },
+    "official-service-head-review-decision": {
+      "type": "ui",
+      "uiConfiguration": "official-service-head-review-decision-form.json",
+      "transitions": {
+        "type": "single",
+        "nextStage": "generate-service-head-review-summary"
+      }
+    },
+    "generate-service-head-review-summary": {
+      "type": "gen-document",
+      "template": "official_treatment_summary.html",
+      "fileName": "examen_chef_service.pdf",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "officialServiceHeadReviewDecision"
+        ],
+        "map": {
+          "VALID_FOR_TREATMENT": "REVIEWED",
+          "RETURN_TO_CITIZEN": "citizen-returned-reservation-email"
+        },
+        "onStageException": {}
+      }
+    },
+    "official-technician-decision": {
+      "type": "ui",
+      "uiConfiguration": "official-technician-decision-form.json",
+      "transitions": {
+        "type": "single",
+        "nextStage": "generate-technician-summary"
+      }
+    },
+    "generate-technician-summary": {
+      "type": "gen-document",
+      "template": "official_treatment_summary.html",
+      "fileName": "emission_billets.pdf",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "officialTechnicianDecision"
+        ],
+        "map": {
+          "VALID_FOR_CONTROL": "TREATED"
+        },
+        "onStageException": {}
+      }
+    },
+    "official-service-head-control-decision": {
+      "type": "ui",
+      "uiConfiguration": "official-service-head-control-decision-form.json",
+      "transitions": {
+        "type": "single",
+        "nextStage": "generate-service-head-control-summary"
+      }
+    },
+    "generate-service-head-control-summary": {
+      "type": "gen-document",
+      "template": "official_treatment_summary.html",
+      "fileName": "controle_chef_service.pdf",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "officialServiceHeadControlDecision"
+        ],
+        "map": {
+          "VALID_FOR_APPROVAL": "CONTROLLED",
+          "RETURN_TO_TREATMENT": "REVIEWED"
+        },
+        "onStageException": {}
+      }
+    },
+    "official-direction-decision": {
+      "type": "ui",
+      "uiConfiguration": "official-direction-decision-form.json",
+      "transitions": {
+        "type": "single",
+        "nextStage": "generate-direction-summary"
+      }
+    },
+    "generate-direction-summary": {
+      "type": "gen-document",
+      "template": "official_treatment_summary.html",
+      "fileName": "decision_direction.pdf",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "officialDirectionDecision"
+        ],
+        "map": {
+          "APPROVE": "citizen-approved-reservation-email",
+          "RETURN_TO_CONTROL": "TREATED",
+          "REJECT": "citizen-rejected-reservation-email"
+        },
+        "onStageException": {}
+      }
+    },
+    "citizen-returned-reservation-email": {
+      "type": "email",
+      "bodyTemplatePath": "citizen-returned-reservation-email-template.txt",
+      "targetType": "path-to-email",
+      "targetPath": "data.applicantEmail",
+      "subjectTemplate": "WeLove Eya – Réservation ${metaData._appRefId} à corriger",
+      "transitions": {
+        "type": "single",
+        "nextStage": "WAITING_FOR_UPDATE"
+      }
+    },
+    "citizen-approved-reservation-email": {
+      "type": "email",
+      "bodyTemplatePath": "citizen-approved-reservation-email-template.txt",
+      "targetType": "path-to-email",
+      "targetPath": "data.applicantEmail",
+      "subjectTemplate": "WeLove Eya – Vos billets (réservation ${metaData._appRefId})",
+      "transitions": {
+        "type": "single",
+        "nextStage": "APPROVED"
+      }
+    },
+    "citizen-rejected-reservation-email": {
+      "type": "email",
+      "bodyTemplatePath": "citizen-rejected-reservation-email-template.txt",
+      "targetType": "path-to-email",
+      "targetPath": "data.applicantEmail",
+      "subjectTemplate": "WeLove Eya – Réservation ${metaData._appRefId} rejetée",
+      "transitions": {
+        "type": "single",
+        "nextStage": "REJECTED"
+      }
+    },
+    "reservation-update-initial-step": {
+      "type": "ui",
+      "uiConfiguration": "reservation-update-initial-step-form.json",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "reservationType"
+        ],
+        "map": {
+          "INDIVIDUAL": "update-applicant-information-input",
+          "GROUP": "update-attendees-input"
+        },
+        "onStageException": {}
+      }
+    },
+    "update-attendees-input": {
+      "type": "ui",
+      "uiConfiguration": "3-attendees-input.json",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "submitAttendeesInput"
+        ],
+        "map": {
+          "goToApplicantInformationInput": "update-applicant-information-input",
+          "returnToSessionSelection": "reservation-update-initial-step"
+        },
+        "onStageException": {}
+      }
+    },
+    "update-applicant-information-input": {
+      "type": "ui",
+      "uiConfiguration": "4-applicant-information-input.json",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "submitApplicantInformationInput"
+        ],
+        "map": {
+          "goToReservationOverview": "reservation-update-overview",
+          "returnToAttendeesInput": "update-attendees-input",
+          "returnToSessionSelection": "reservation-update-initial-step"
+        },
+        "onStageException": {}
+      }
+    },
+    "reservation-update-overview": {
+      "type": "ui",
+      "uiConfiguration": "reservation-update-overview-step.json",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "submitReservationUpdate"
+        ],
+        "map": {
+          "goToGenerateReservationUpdatedSummary": "generate-reservation-updated-summary",
+          "returnToApplicantInformationInput": "update-applicant-information-input"
+        },
+        "onStageException": {}
+      }
+    },
+    "generate-reservation-updated-summary": {
+      "type": "gen-document",
+      "template": "reservation_summary.html",
+      "fileName": "recapitulatif_reservation_mise_a_jour.pdf",
+      "transitions": {
+        "type": "single",
+        "nextStage": "citizen-updated-reservation-email"
+      }
+    },
+    "citizen-updated-reservation-email": {
+      "type": "email",
+      "bodyTemplatePath": "citizen-updated-reservation-email-template.txt",
+      "targetType": "path-to-email",
+      "targetPath": "data.applicantEmail",
+      "subjectTemplate": "WeLove Eya – Réservation ${metaData._appRefId} mise à jour",
+      "transitions": {
+        "type": "single",
+        "nextStage": "official-updated-reservation-email"
+      }
+    },
+    "official-updated-reservation-email": {
+      "type": "email",
+      "bodyTemplatePath": "official-reservation-to-process-email-template.txt",
+      "targetType": "email-file",
+      "targetsFile": "official-emails.txt",
+      "subjectTemplate": "WeLove Eya – Réservation ${metaData._appRefId} à traiter",
+      "transitions": {
+        "type": "single",
+        "nextStage": "UPDATED"
+      }
+    }
+  }
+}

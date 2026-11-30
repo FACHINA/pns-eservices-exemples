@@ -1,0 +1,118 @@
+{
+  "allowDrafts": false,
+  "validation": [
+    {
+      "requiredPaths": [
+        "metaData.officialDirectionDecision"
+      ],
+      "allowedPaths": [
+        "metaData.submit",
+        "metaData.officialDirectionComment"
+      ]
+    },
+    {
+      "pathCondition": {
+        "metaData.officialDirectionDecision": "RETURN_TO_CONTROL"
+      },
+      "requiredPaths": [
+        "metaData.officialDirectionDecision",
+        "metaData.officialDirectionComment"
+      ],
+      "allowedPaths": [
+        "metaData.submit"
+      ]
+    },
+    {
+      "pathCondition": {
+        "metaData.officialDirectionDecision": "REJECT"
+      },
+      "requiredPaths": [
+        "metaData.officialDirectionDecision",
+        "metaData.officialDirectionComment"
+      ],
+      "allowedPaths": [
+        "metaData.submit"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Decision of the Management",
+        "fr": "Décision de la Direction"
+      },
+      "rows": [
+        {
+          "fields": [
+            {
+              "type": "STATIC_RADIO_LIST",
+              "path": "metaData.officialDirectionDecision",
+              "label": {
+                "en": "Decision:",
+                "fr": "Décision prise pour la réservation :"
+              },
+              "listValues": [
+                {
+                  "name": {
+                    "en": "Approve (send the tickets to the applicant)",
+                    "fr": "Approuver (Envoyer les billets au demandeur)"
+                  },
+                  "id": "APPROVE",
+                  "value": "APPROVE"
+                },
+                {
+                  "name": {
+                    "en": "Return to the Head of Service",
+                    "fr": "Renvoyer au Chef Service pour contrôle"
+                  },
+                  "id": "RETURN_TO_CONTROL",
+                  "value": "RETURN_TO_CONTROL"
+                },
+                {
+                  "name": {
+                    "en": "Reject",
+                    "fr": "Rejeter la réservation"
+                  },
+                  "id": "REJECT",
+                  "value": "REJECT"
+                }
+              ],
+              "itemIdPath": "id",
+              "children": [
+                {
+                  "type": "TEXT",
+                  "sourcePath": "name"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "TEXTAREA",
+              "path": "metaData.officialDirectionComment",
+              "label": {
+                "en": "Comment (required if unfavourable)",
+                "fr": "Observations ou motif (obligatoire si défavorable)"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submit",
+              "value": "submit",
+              "label": {
+                "en": "Submit",
+                "fr": "Soumettre"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

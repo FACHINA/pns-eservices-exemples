@@ -1,0 +1,134 @@
+{
+  "allowDrafts": false,
+  "validation": [
+    {
+      "requiredPaths": [],
+      "allowedPaths": [
+        "metaData.submitUpdateInitialStep"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Update your reservation",
+        "fr": "Mise à jour de la réservation"
+      },
+      "rows": [
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "INDIVIDUAL"
+          },
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "***Reservation type: individual ticket***",
+                "fr": "***Type de réservation : billet individuel***"
+              }
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "GROUP"
+          },
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "***Reservation type: group reservation***",
+                "fr": "***Type de réservation : réservation de groupe***"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "**The ticket office asks you to correct your reservation:**",
+                "fr": "**La billetterie vous demande de corriger votre réservation :**"
+              }
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.officialTicketingServiceDecision",
+            "value": "RETURN_TO_CITIZEN"
+          },
+          "fields": [
+            {
+              "sourcePath": "metaData.officialTicketingServiceComment",
+              "type": "TEXTAREA",
+              "label": {
+                "en": "Ticketing service",
+                "fr": "Service Billetterie"
+              }
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.officialServiceHeadEstimationDecision",
+            "value": "RETURN_TO_CITIZEN"
+          },
+          "fields": [
+            {
+              "sourcePath": "metaData.officialServiceHeadEstimationComment",
+              "type": "TEXTAREA",
+              "label": {
+                "en": "Head of Service",
+                "fr": "Chef Service"
+              }
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.officialServiceHeadReviewDecision",
+            "value": "RETURN_TO_CITIZEN"
+          },
+          "fields": [
+            {
+              "sourcePath": "metaData.officialServiceHeadReviewComment",
+              "type": "TEXTAREA",
+              "label": {
+                "en": "Head of Service",
+                "fr": "Chef Service"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "The category, the session and the number of tickets cannot be changed. To change them, cancel this reservation and create a new one.",
+                "fr": "La catégorie, la séance et le nombre de places ne peuvent pas être modifiés. Pour les changer, faites une nouvelle réservation."
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitUpdateInitialStep",
+              "value": "goToUpdate",
+              "label": {
+                "en": "Start the update",
+                "fr": "Commencer la mise à jour"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "allowDrafts": false,
+  "validation": [
+    {
+      "requiredPaths": [],
+      "allowedPaths": [
+        "metaData.submitUpdateIntro"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Update",
+        "fr": "Mise à jour de la candidature"
+      },
+      "rows": [
+        {
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "The HR department asks you to update your application. Their request:",
+                "fr": "Les RH vous demandent de mettre à jour votre candidature. Leur demande :"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "metaData._comment",
+              "type": "TEXTAREA",
+              "label": {
+                "en": "Requested changes",
+                "fr": "Modifications demandées"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitUpdateIntro",
+              "value": "goToApplicantInput",
+              "label": {
+                "en": "Update my application",
+                "fr": "Mettre à jour ma candidature"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

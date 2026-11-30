@@ -1,0 +1,388 @@
+{
+  "serviceId": "PS00001",
+  "serviceVersion": "0.1",
+  "stages": {
+    "start": {
+      "type": "start",
+      "shortTitle": {
+        "en": "STARTED",
+        "fr": "DÉBUT"
+      },
+      "title": {
+        "en": "Application started",
+        "fr": "Candidature démarrée"
+      },
+      "pathTitle": {
+        "en": "Continue the application",
+        "fr": "Poursuivre la candidature"
+      },
+      "permissions": {
+        "type": "meta-array",
+        "actor": "CITIZEN",
+        "metaPathToArray": [
+          "citizen"
+        ]
+      },
+      "transitions": {
+        "type": "single",
+        "nextStage": "prefill-applicant"
+      }
+    },
+    "prefill-applicant": {
+      "type": "person-data",
+      "npiSource": "metaData.citizen.0",
+      "required": false,
+      "dataPoints": {
+        "last_name": "data.lastName",
+        "first_name": "data.firstName",
+        "email": "data.email",
+        "phone_number": "data.phoneNumber"
+      },
+      "transitions": {
+        "type": "single",
+        "nextStage": "applicant-input"
+      }
+    },
+    "applicant-input": {
+      "type": "ui",
+      "uiConfiguration": "1-applicant-input.json",
+      "transitions": {
+        "type": "single",
+        "nextStage": "application-overview"
+      }
+    },
+    "application-overview": {
+      "type": "ui",
+      "uiConfiguration": "2-application-overview.json",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "submitApplication"
+        ],
+        "map": {
+          "submitApplication": "generate-application-summary",
+          "returnToApplicantInput": "applicant-input"
+        },
+        "onStageException": {}
+      }
+    },
+    "generate-application-summary": {
+      "type": "gen-document",
+      "template": "recap.html",
+      "fileName": "recapitulatif_candidature.pdf",
+      "transitions": {
+        "type": "single",
+        "nextStage": "share-files"
+      }
+    },
+    "share-files": {
+      "type": "share-files",
+      "codePath": "data.files.code",
+      "baseUrlPath": "data.files.baseUrl",
+      "fileNamePath": "data.files.name",
+      "zipFileName": "Candidature_${metaData._appRefId}.zip",
+      "transitions": {
+        "type": "single",
+        "nextStage": "citizen-submitted-notification"
+      }
+    },
+    "citizen-submitted-notification": {
+      "type": "notification",
+      "template": "citizen-submitted-notification-template.txt",
+      "targetType": "path-to-npi",
+      "target": "metaData.citizen.0",
+      "transitions": {
+        "type": "single",
+        "nextStage": "citizen-submitted-email"
+      }
+    },
+    "citizen-submitted-email": {
+      "type": "email",
+      "bodyTemplatePath": "citizen-submitted-email-template.txt",
+      "targetType": "path-to-email",
+      "targetPath": "data.email",
+      "subjectTemplate": "Candidature ${metaData._appRefId} reçue",
+      "transitions": {
+        "type": "single",
+        "nextStage": "official-new-application-email"
+      }
+    },
+    "official-new-application-email": {
+      "type": "email",
+      "bodyTemplatePath": "official-application-to-process-email-template.txt",
+      "targetType": "email-file",
+      "targetsFile": "official-emails.txt",
+      "subjectTemplate": "Candidature ${metaData._appRefId} à traiter",
+      "transitions": {
+        "type": "single",
+        "nextStage": "REQUESTED"
+      }
+    },
+    "REQUESTED": {
+      "type": "main",
+      "shortTitle": {
+        "en": "HUMAN RESOURCES",
+        "fr": "RESSOURCES HUMAINES"
+      },
+      "title": {
+        "en": "Application submitted",
+        "fr": "Candidature soumise"
+      },
+      "flags": [],
+      "transitions": [
+        {
+          "id": "PREVALIDATION",
+          "nextStage": "clear-prevalidation-decision",
+          "title": {
+            "en": "Pre-validate the application",
+            "fr": "Cliquer pour continuer (Prévalidation par les RH)"
+          },
+          "resultMainStages": [
+            "REQUESTED",
+            "WAITING_FOR_UPDATE",
+            "ACCEPTED",
+            "REJECTED"
+          ],
+          "permissions": {
+            "type": "hardcoded-array",
+            "actor": "OFFICIAL",
+            "array": [
+              "GRP_ACC_XXX_RH",
+              "GRP_ACC_ALL"
+            ]
+          }
+        }
+      ]
+    },
+    "UPDATED": {
+      "type": "main",
+      "shortTitle": {
+        "en": "HUMAN RESOURCES",
+        "fr": "RESSOURCES HUMAINES"
+      },
+      "title": {
+        "en": "Application updated by the applicant",
+        "fr": "Candidature mise à jour par le candidat"
+      },
+      "flags": [],
+      "transitions": [
+        {
+          "id": "PREVALIDATION_UPDATED",
+          "nextStage": "clear-prevalidation-decision",
+          "title": {
+            "en": "Pre-validate the application",
+            "fr": "Cliquer pour continuer (Prévalidation par les RH)"
+          },
+          "resultMainStages": [
+            "REQUESTED",
+            "WAITING_FOR_UPDATE",
+            "ACCEPTED",
+            "REJECTED"
+          ],
+          "permissions": {
+            "type": "hardcoded-array",
+            "actor": "OFFICIAL",
+            "array": [
+              "GRP_ACC_XXX_RH",
+              "GRP_ACC_ALL"
+            ]
+          }
+        }
+      ]
+    },
+    "clear-prevalidation-decision": {
+      "type": "blacklist",
+      "blacklist": [
+        "metaData.officialPrevalidationDecision",
+        "metaData._comment"
+      ],
+      "transitions": {
+        "type": "single",
+        "nextStage": "official-prevalidation-decision"
+      }
+    },
+    "official-prevalidation-decision": {
+      "type": "ui",
+      "uiConfiguration": "official-prevalidation-decision-form.json",
+      "transitions": {
+        "type": "single",
+        "nextStage": "generate-prevalidation-summary"
+      }
+    },
+    "generate-prevalidation-summary": {
+      "type": "gen-document",
+      "template": "official_prevalidation_summary.html",
+      "fileName": "prevalidation_rh.pdf",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "officialPrevalidationDecision"
+        ],
+        "map": {
+          "ACCEPT": "citizen-accepted-email",
+          "RETURN_TO_CITIZEN": "citizen-returned-email",
+          "REJECT": "citizen-rejected-email",
+          "REGENERATE_SUMMARY": "regenerate-application-summary"
+        },
+        "onStageException": {}
+      }
+    },
+    "regenerate-application-summary": {
+      "type": "gen-document",
+      "template": "recap.html",
+      "fileName": "recapitulatif_candidature.pdf",
+      "transitions": {
+        "type": "single",
+        "nextStage": "REQUESTED"
+      }
+    },
+    "citizen-accepted-email": {
+      "type": "email",
+      "bodyTemplatePath": "citizen-accepted-email-template.txt",
+      "targetType": "path-to-email",
+      "targetPath": "data.email",
+      "subjectTemplate": "Candidature ${metaData._appRefId} acceptée",
+      "transitions": {
+        "type": "single",
+        "nextStage": "ACCEPTED"
+      }
+    },
+    "citizen-returned-email": {
+      "type": "email",
+      "bodyTemplatePath": "citizen-returned-email-template.txt",
+      "targetType": "path-to-email",
+      "targetPath": "data.email",
+      "subjectTemplate": "Candidature ${metaData._appRefId} : modifications demandées",
+      "transitions": {
+        "type": "single",
+        "nextStage": "WAITING_FOR_UPDATE"
+      }
+    },
+    "citizen-rejected-email": {
+      "type": "email",
+      "bodyTemplatePath": "citizen-rejected-email-template.txt",
+      "targetType": "path-to-email",
+      "targetPath": "data.email",
+      "subjectTemplate": "Candidature ${metaData._appRefId} rejetée",
+      "transitions": {
+        "type": "single",
+        "nextStage": "REJECTED"
+      }
+    },
+    "WAITING_FOR_UPDATE": {
+      "type": "main",
+      "shortTitle": {
+        "en": "WAITING FOR APPLICANT",
+        "fr": "ATTENTE CANDIDAT"
+      },
+      "title": {
+        "en": "Waiting for update by the applicant",
+        "fr": "En attente de mise à jour par le candidat"
+      },
+      "flags": [],
+      "transitions": [
+        {
+          "id": "CITIZEN_UPDATE",
+          "nextStage": "update-intro",
+          "title": {
+            "en": "Click to update the application",
+            "fr": "Cliquer pour mettre à jour la candidature"
+          },
+          "resultMainStages": [
+            "UPDATED"
+          ],
+          "permissions": {
+            "type": "meta-array",
+            "actor": "CITIZEN",
+            "metaPathToArray": [
+              "citizen"
+            ]
+          }
+        }
+      ]
+    },
+    "update-intro": {
+      "type": "ui",
+      "uiConfiguration": "update-intro.json",
+      "transitions": {
+        "type": "single",
+        "nextStage": "update-applicant-input"
+      }
+    },
+    "update-applicant-input": {
+      "type": "ui",
+      "uiConfiguration": "1-applicant-input.json",
+      "transitions": {
+        "type": "single",
+        "nextStage": "update-application-overview"
+      }
+    },
+    "update-application-overview": {
+      "type": "ui",
+      "uiConfiguration": "2-application-overview.json",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": [
+          "submitApplication"
+        ],
+        "map": {
+          "submitApplication": "generate-updated-application-summary",
+          "returnToApplicantInput": "update-applicant-input"
+        },
+        "onStageException": {}
+      }
+    },
+    "generate-updated-application-summary": {
+      "type": "gen-document",
+      "template": "recap.html",
+      "fileName": "recapitulatif_candidature_mise_a_jour.pdf",
+      "transitions": {
+        "type": "single",
+        "nextStage": "official-updated-application-email"
+      }
+    },
+    "official-updated-application-email": {
+      "type": "email",
+      "bodyTemplatePath": "official-application-to-process-email-template.txt",
+      "targetType": "email-file",
+      "targetsFile": "official-emails.txt",
+      "subjectTemplate": "Candidature ${metaData._appRefId} mise à jour, à traiter",
+      "transitions": {
+        "type": "single",
+        "nextStage": "UPDATED"
+      }
+    },
+    "ACCEPTED": {
+      "type": "main",
+      "shortTitle": {
+        "en": "ACCEPTED",
+        "fr": "ACCEPTÉE"
+      },
+      "title": {
+        "en": "Application accepted",
+        "fr": "Candidature acceptée"
+      },
+      "flags": [
+        "final",
+        "accept"
+      ],
+      "transitions": []
+    },
+    "REJECTED": {
+      "type": "main",
+      "shortTitle": {
+        "en": "REJECTED",
+        "fr": "REJETÉE"
+      },
+      "title": {
+        "en": "Application rejected",
+        "fr": "Candidature rejetée"
+      },
+      "flags": [
+        "final",
+        "reject"
+      ],
+      "transitions": []
+    }
+  }
+}

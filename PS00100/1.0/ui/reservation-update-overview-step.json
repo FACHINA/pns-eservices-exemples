@@ -1,0 +1,179 @@
+{
+  "allowDrafts": false,
+  "validation": [
+    {
+      "requiredPaths": [],
+      "allowedPaths": [
+        "metaData.submitReservationUpdate"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Summary of the update",
+        "fr": "Récapitulatif de la mise à jour"
+      },
+      "rows": [
+        {
+          "fields": [
+            {
+              "sourcePath": "metaData.reservationType",
+              "type": "SELECT",
+              "label": {
+                "en": "Reservation type",
+                "fr": "Type de réservation"
+              },
+              "listValues": [
+                {
+                  "label": {
+                    "en": "Individual ticket",
+                    "fr": "Billet individuel"
+                  },
+                  "value": "INDIVIDUAL"
+                },
+                {
+                  "label": {
+                    "en": "Group reservation (10 people or more)",
+                    "fr": "Réservation de groupe (10 personnes ou plus)"
+                  },
+                  "value": "GROUP"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "metaData.ticketCategory",
+              "type": "SELECT",
+              "label": {
+                "en": "Category",
+                "fr": "Catégorie"
+              },
+              "listValues": [
+                {
+                  "label": {
+                    "en": "Standard",
+                    "fr": "Standard"
+                  },
+                  "value": "STANDARD"
+                },
+                {
+                  "label": {
+                    "en": "VIP",
+                    "fr": "VIP"
+                  },
+                  "value": "VIP"
+                }
+              ]
+            },
+            {
+              "sourcePath": "data.session",
+              "type": "SELECT",
+              "label": {
+                "en": "Session",
+                "fr": "Séance"
+              },
+              "listValues": [
+                {
+                  "label": {
+                    "en": "Friday 11 June 2027 – 8 pm",
+                    "fr": "Vendredi 11 juin 2027 – 20 h"
+                  },
+                  "value": "SESSION_FRIDAY"
+                },
+                {
+                  "label": {
+                    "en": "Saturday 12 June 2027 – 8 pm",
+                    "fr": "Samedi 12 juin 2027 – 20 h"
+                  },
+                  "value": "SESSION_SATURDAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "GROUP"
+          },
+          "fields": [
+            {
+              "sourcePath": "data.groupName",
+              "type": "TEXT",
+              "label": {
+                "en": "Group",
+                "fr": "Groupe"
+              }
+            },
+            {
+              "sourcePath": "data.groupTicketCount",
+              "type": "TEXT",
+              "label": {
+                "en": "Number of tickets",
+                "fr": "Nombre de places"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "data.applicantFullName",
+              "type": "TEXT",
+              "label": {
+                "en": "Applicant",
+                "fr": "Demandeur"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "data.applicantPhoneNumber",
+              "type": "TEXT",
+              "label": {
+                "en": "Phone",
+                "fr": "Téléphone"
+              }
+            },
+            {
+              "sourcePath": "data.applicantEmail",
+              "type": "TEXT",
+              "label": {
+                "en": "Email",
+                "fr": "Email"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitReservationUpdate",
+              "value": "returnToApplicantInformationInput",
+              "label": {
+                "en": "Back",
+                "fr": "Retour"
+              }
+            },
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitReservationUpdate",
+              "value": "goToGenerateReservationUpdatedSummary",
+              "label": {
+                "en": "Submit the update",
+                "fr": "Soumettre la mise à jour"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

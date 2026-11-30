@@ -1,0 +1,9 @@
+Bonjour Monsieur / Madame ${data.applicantFullName},
+
+Votre réservation ${metaData._appRefId} doit être corrigée avant de poursuivre son traitement.
+
+Connectez-vous au portail des services, ouvrez votre réservation et cliquez sur « Cliquer pour mettre à jour la réservation ». Le motif de la demande de correction y est affiché.
+
+Bien cordialement,
+
+Billetterie WeLove Eya

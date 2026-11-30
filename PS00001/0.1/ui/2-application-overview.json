@@ -1,0 +1,294 @@
+{
+  "allowDrafts": false,
+  "validation": [
+    {
+      "requiredPaths": [],
+      "allowedPaths": [
+        "metaData.submitApplication"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Summary",
+        "fr": "Récapitulatif de la candidature"
+      },
+      "rows": [
+        {
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "Check your information, then submit. You can no longer edit it afterwards, unless the HR department asks you to.",
+                "fr": "Vérifiez vos informations puis soumettez. Vous ne pourrez plus les modifier, sauf à la demande des RH."
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "data.position",
+              "type": "SELECT",
+              "label": {
+                "en": "Position applied for",
+                "fr": "Poste visé"
+              },
+              "listValues": [
+                {
+                  "label": {
+                    "en": "Software developer",
+                    "fr": "Développeur·se"
+                  },
+                  "value": "DEVELOPER"
+                },
+                {
+                  "label": {
+                    "en": "Network engineer",
+                    "fr": "Ingénieur·e réseau"
+                  },
+                  "value": "NETWORK_ENGINEER"
+                },
+                {
+                  "label": {
+                    "en": "Project manager",
+                    "fr": "Chef·fe de projet"
+                  },
+                  "value": "PROJECT_MANAGER"
+                },
+                {
+                  "label": {
+                    "en": "Other",
+                    "fr": "Autre"
+                  },
+                  "value": "OTHER"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "data.lastName",
+              "type": "TEXT",
+              "label": {
+                "en": "Last name",
+                "fr": "Nom"
+              }
+            },
+            {
+              "sourcePath": "data.firstName",
+              "type": "TEXT",
+              "label": {
+                "en": "First name(s)",
+                "fr": "Prénom(s)"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "data.npi",
+              "type": "TEXT",
+              "label": {
+                "en": "NPI",
+                "fr": "NPI"
+              }
+            },
+            {
+              "sourcePath": "data.gender",
+              "type": "SELECT",
+              "label": {
+                "en": "Gender",
+                "fr": "Sexe"
+              },
+              "listValues": [
+                {
+                  "label": {
+                    "en": "Male",
+                    "fr": "Masculin"
+                  },
+                  "value": "M"
+                },
+                {
+                  "label": {
+                    "en": "Female",
+                    "fr": "Féminin"
+                  },
+                  "value": "F"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "data.birthDate",
+              "type": "DATE",
+              "label": {
+                "en": "Date of birth",
+                "fr": "Date de naissance"
+              }
+            },
+            {
+              "sourcePath": "data.birthPlace",
+              "type": "TEXT",
+              "label": {
+                "en": "Place of birth",
+                "fr": "Lieu de naissance"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "data.address.department",
+              "type": "TEXT",
+              "label": {
+                "en": "Department",
+                "fr": "Département"
+              }
+            },
+            {
+              "sourcePath": "data.address.commune",
+              "type": "TEXT",
+              "label": {
+                "en": "Town",
+                "fr": "Commune"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "data.address.district",
+              "type": "TEXT",
+              "label": {
+                "en": "District or village",
+                "fr": "Quartier ou village"
+              }
+            },
+            {
+              "sourcePath": "data.address.house",
+              "type": "TEXT",
+              "label": {
+                "en": "Block / house",
+                "fr": "Carré / maison"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "data.phoneNumber",
+              "type": "TEXT",
+              "label": {
+                "en": "Phone",
+                "fr": "Téléphone"
+              }
+            },
+            {
+              "sourcePath": "data.email",
+              "type": "EMAIL",
+              "label": {
+                "en": "Email",
+                "fr": "Email"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "data.lastDiploma",
+              "type": "SELECT",
+              "label": {
+                "en": "Highest diploma",
+                "fr": "Dernier diplôme"
+              },
+              "listValues": [
+                {
+                  "label": {
+                    "en": "High school diploma",
+                    "fr": "Baccalauréat"
+                  },
+                  "value": "BAC"
+                },
+                {
+                  "label": {
+                    "en": "Bachelor's degree",
+                    "fr": "Licence"
+                  },
+                  "value": "LICENCE"
+                },
+                {
+                  "label": {
+                    "en": "Master's degree",
+                    "fr": "Master"
+                  },
+                  "value": "MASTER"
+                },
+                {
+                  "label": {
+                    "en": "Doctorate",
+                    "fr": "Doctorat"
+                  },
+                  "value": "DOCTORAT"
+                }
+              ]
+            },
+            {
+              "sourcePath": "data.experienceYears",
+              "type": "NUMBER",
+              "label": {
+                "en": "Years of experience",
+                "fr": "Nombre d'années d'expérience"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "data.currentPosition",
+              "type": "TEXT",
+              "label": {
+                "en": "Current position",
+                "fr": "Poste actuel"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitApplication",
+              "value": "returnToApplicantInput",
+              "label": {
+                "en": "Back",
+                "fr": "Retour"
+              }
+            },
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitApplication",
+              "value": "submitApplication",
+              "label": {
+                "en": "Submit the application",
+                "fr": "Soumettre la candidature"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

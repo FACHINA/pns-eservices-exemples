@@ -1,0 +1,8 @@
+Bonjour ${data.firstName} ${data.lastName},
+
+Votre candidature ${metaData._appRefId} n'a pas été retenue, pour le motif suivant :
+
+${metaData._comment}
+
+Cordialement,
+Le service des ressources humaines

@@ -1,0 +1,9 @@
+Bonjour Monsieur / Madame ${data.applicantFullName},
+
+Nous sommes au regret de vous informer que votre réservation ${metaData._appRefId} a été rejetée.
+
+Le motif est consultable sur le portail des services, dans le détail de votre réservation. Si vous avez déjà payé, la billetterie vous contactera pour le remboursement.
+
+Bien cordialement,
+
+Billetterie WeLove Eya

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <style>
+    body { font-family: Arial, sans-serif; font-size: 12px; word-wrap: break-word; }
+    h1 { text-align: center; font-size: 18px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+    td { border: 1px solid #333; padding: 6px; }
+    td.label { width: 35%; font-weight: bold; }
+    tr.level td { background: #eee; font-weight: bold; }
+    .footer { position: fixed; bottom: 0; width: 100%; font-size: 10px; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>FICHE DE TRAITEMENT DE LA RÉSERVATION</h1>
+
+  <table>
+    <tr><td class="label">Numéro de réservation</td><td>{{ _meta._appRefId | default('') }}</td></tr>
+    <tr><td class="label">Demandeur</td><td>{{ applicantFullName | default('') }}</td></tr>
+    <tr><td class="label">Type de réservation</td><td>
+      {% if _meta.reservationType == 'INDIVIDUAL' %}Billet individuel
+      {% elseif _meta.reservationType == 'GROUP' %}Réservation de groupe ({{ groupTicketCount | default('') }} places)
+      {% else %}{{ _meta.reservationType | default('') }}{% endif %}
+    </td></tr>
+    <tr><td class="label">Catégorie</td><td>{{ _meta.ticketCategory | default('') }}</td></tr>
+  </table>
+
+  {% if _meta.officialTicketingServiceDecision %}
+  <table>
+    <tr class="level"><td colspan="2">Analyse par le Service Billetterie</td></tr>
+    <tr><td class="label">Décision</td><td>
+      {% if _meta.officialTicketingServiceDecision == 'VALID_FOR_ESTIMATION' %}Favorable (Transmettre au Chef Service pour devis)
+      {% elseif _meta.officialTicketingServiceDecision == 'VALID_FOR_REVIEW' %}Favorable (Transmettre au Chef Service pour examen)
+      {% elseif _meta.officialTicketingServiceDecision == 'RETURN_TO_CITIZEN' %}Retour au demandeur pour correction
+      {% else %}{{ _meta.officialTicketingServiceDecision }}{% endif %}
+    </td></tr>
+    <tr><td class="label">Observations</td><td>{{ _meta.officialTicketingServiceComment | default('') }}</td></tr>
+  </table>
+  {% endif %}
+
+  {% if _meta.officialServiceHeadEstimationDecision %}
+  <table>
+    <tr class="level"><td colspan="2">Devis par le Chef Service</td></tr>
+    <tr><td class="label">Décision</td><td>
+      {% if _meta.officialServiceHeadEstimationDecision == 'VALID_FOR_PAYMENT' %}Favorable (Envoyer le devis au demandeur)
+      {% elseif _meta.officialServiceHeadEstimationDecision == 'RETURN_TO_CITIZEN' %}Retour au demandeur pour correction
+      {% elseif _meta.officialServiceHeadEstimationDecision == 'REJECT' %}Rejeter la réservation
+      {% else %}{{ _meta.officialServiceHeadEstimationDecision }}{% endif %}
+    </td></tr>
+    {% if _meta.officialServiceHeadEstimationDecision == 'VALID_FOR_PAYMENT' %}
+    <tr><td class="label">Montant du devis (FCFA)</td><td>{{ _meta.applicationPaymentAmount | default('') }}</td></tr>
+    {% endif %}
+    <tr><td class="label">Observations ou motif</td><td>{{ _meta.officialServiceHeadEstimationComment | default('') }}</td></tr>
+  </table>
+  {% endif %}
+
+  {% if _meta.officialServiceHeadReviewDecision %}
+  <table>
+    <tr class="level"><td colspan="2">Examen par le Chef Service</td></tr>
+    <tr><td class="label">Décision</td><td>
+      {% if _meta.officialServiceHeadReviewDecision == 'VALID_FOR_TREATMENT' %}Favorable (Transmettre à l'Équipe Technique pour émission des billets)
+      {% elseif _meta.officialServiceHeadReviewDecision == 'RETURN_TO_CITIZEN' %}Retour au demandeur pour correction
+      {% else %}{{ _meta.officialServiceHeadReviewDecision }}{% endif %}
+    </td></tr>
+    <tr><td class="label">Instructions ou motif</td><td>{{ _meta.officialServiceHeadReviewComment | default('') }}</td></tr>
+  </table>
+  {% endif %}
+
+  {% if _meta.officialTechnicianDecision %}
+  <table>
+    <tr class="level"><td colspan="2">Émission des billets par l'Équipe Technique</td></tr>
+    <tr><td class="label">Décision</td><td>
+      {% if _meta.officialTechnicianDecision == 'VALID_FOR_CONTROL' %}Billets émis (Transmettre au Chef Service pour contrôle)
+      {% else %}{{ _meta.officialTechnicianDecision }}{% endif %}
+    </td></tr>
+    <tr><td class="label">Observations</td><td>{{ _meta.officialTechnicianComment | default('') }}</td></tr>
+  </table>
+  {% endif %}
+
+  {% if _meta.officialServiceHeadControlDecision %}
+  <table>
+    <tr class="level"><td colspan="2">Contrôle par le Chef Service</td></tr>
+    <tr><td class="label">Décision</td><td>
+      {% if _meta.officialServiceHeadControlDecision == 'VALID_FOR_APPROVAL' %}Conforme (Transmettre à la Direction pour validation)
+      {% elseif _meta.officialServiceHeadControlDecision == 'RETURN_TO_TREATMENT' %}Renvoyer à l'Équipe Technique pour correction
+      {% else %}{{ _meta.officialServiceHeadControlDecision }}{% endif %}
+    </td></tr>
+    <tr><td class="label">Observations ou motif</td><td>{{ _meta.officialServiceHeadControlComment | default('') }}</td></tr>
+  </table>
+  {% endif %}
+
+  {% if _meta.officialDirectionDecision %}
+  <table>
+    <tr class="level"><td colspan="2">Décision de la Direction</td></tr>
+    <tr><td class="label">Décision</td><td>
+      {% if _meta.officialDirectionDecision == 'APPROVE' %}Approuver (Envoyer les billets au demandeur)
+      {% elseif _meta.officialDirectionDecision == 'RETURN_TO_CONTROL' %}Renvoyer au Chef Service pour contrôle
+      {% elseif _meta.officialDirectionDecision == 'REJECT' %}Rejeter la réservation
+      {% else %}{{ _meta.officialDirectionDecision }}{% endif %}
+    </td></tr>
+    <tr><td class="label">Observations ou motif</td><td>{{ _meta.officialDirectionComment | default('') }}</td></tr>
+  </table>
+  {% endif %}
+
+  <div class="footer">
+    Document généré le {{ _generatedAt | date("d/m/Y H:i") }} – Code de vérification : {{ _verificationCode | default('') }}
+  </div>
+</body>
+</html>

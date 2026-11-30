@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <style>
+    body { font-family: Arial, sans-serif; font-size: 12px; word-wrap: break-word; }
+    .header { display: table; width: 100%; margin-bottom: 20px; }
+    .header-left, .header-right { display: table-cell; vertical-align: top; }
+    .header-right { text-align: right; }
+    h1 { text-align: center; font-size: 18px; }
+    h2 { font-size: 14px; margin-top: 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    td, th { border: 1px solid #333; padding: 6px; text-align: left; }
+    td.label { width: 40%; font-weight: bold; }
+    .footer { position: fixed; bottom: 0; width: 100%; font-size: 10px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-left">République du Bénin<br><b>ASIN</b></div>
+    <div class="header-right"><b>Billetterie WeLove Eya</b></div>
+  </div>
+
+  <h1>RÉCAPITULATIF DE LA RÉSERVATION</h1>
+
+  <table>
+    <tr><td class="label">Numéro de réservation</td><td>{{ _meta._appRefId | default('') }}</td></tr>
+    <tr><td class="label">Type de réservation</td><td>
+      {% if _meta.reservationType == 'INDIVIDUAL' %}Billet individuel
+      {% elseif _meta.reservationType == 'GROUP' %}Réservation de groupe
+      {% else %}{{ _meta.reservationType | default('') }}{% endif %}
+    </td></tr>
+    <tr><td class="label">Catégorie</td><td>{{ _meta.ticketCategory | default('') }}</td></tr>
+    <tr><td class="label">Séance</td><td>
+      {% if session == 'SESSION_FRIDAY' %}Vendredi 11 juin 2027 – 20 h
+      {% elseif session == 'SESSION_SATURDAY' %}Samedi 12 juin 2027 – 20 h
+      {% else %}{{ session | default('') }}{% endif %}
+    </td></tr>
+  </table>
+
+  {% if _meta.reservationType == 'GROUP' %}
+  <h2>Groupe</h2>
+  <table>
+    <tr><td class="label">Nom du groupe</td><td>{{ groupName | default('') }}</td></tr>
+    <tr><td class="label">Type de groupe</td><td>
+      {% if groupType == 'ASSOCIATION' %}Association
+      {% elseif groupType == 'COMPANY' %}Entreprise
+      {% elseif groupType == 'SCHOOL' %}École ou université
+      {% elseif groupType == 'OTHER' %}Autre
+      {% else %}{{ groupType | default('') }}{% endif %}
+    </td></tr>
+    <tr><td class="label">Nombre de places</td><td>{{ groupTicketCount | default('') }}</td></tr>
+  </table>
+
+  <h2>Participants</h2>
+  <table>
+    <tr><th>N°</th><th>Nom et prénoms</th><th>Téléphone</th></tr>
+    {% for attendee in attendees | default([]) %}
+    <tr><td>{{ loop.index }}</td><td>{{ attendee.fullName | default('') }}</td><td>{{ attendee.phoneNumber | default('') }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  <h2>Demandeur</h2>
+  <table>
+    <tr><td class="label">Nom et prénoms</td><td>{{ applicantFullName | default('') }}</td></tr>
+    <tr><td class="label">Téléphone</td><td>{{ applicantPhoneNumber | default('') }}</td></tr>
+    <tr><td class="label">Email</td><td>{{ applicantEmail | default('') }}</td></tr>
+  </table>
+
+  <h2>Paiement</h2>
+  <table>
+    {% if _meta.paymentStatus == 'PAID' %}
+    <tr><td class="label">Statut</td><td>Payé</td></tr>
+    <tr><td class="label">Montant payé (FCFA)</td><td>{{ _paymentTransactions.amount | default('') }}</td></tr>
+    <tr><td class="label">Référence de la transaction</td><td>{{ _paymentTransactions.sourceCommonName | default('') }} {{ _paymentTransactions.transactionId | default('') }}</td></tr>
+    {% else %}
+    <tr><td class="label">Statut</td><td>Non payé : devis à établir par la billetterie</td></tr>
+    {% endif %}
+  </table>
+
+  <div class="footer">
+    Document généré le {{ _generatedAt | date("d/m/Y H:i") }} – Code de vérification : {{ _verificationCode | default('') }}
+  </div>
+</body>
+</html>

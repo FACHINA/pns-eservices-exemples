@@ -1,0 +1,7 @@
+Bonjour Monsieur / Madame ${data.applicantFullName},
+
+La mise à jour de votre réservation ${metaData._appRefId} a bien été enregistrée. Elle est de nouveau en cours de traitement.
+
+Bien cordialement,
+
+Billetterie WeLove Eya

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <style>
+    body { font-family: Arial, sans-serif; word-wrap: break-word; }
+    table { width: 100%; border-collapse: collapse; }
+    td { border: 1px solid #333; padding: 6px; }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center">DÉCISION DE L'AGENT</h1>
+  <table>
+    <tr><td><b>Numéro de la demande</b></td><td>{{ _meta._appRefId | default('') }}</td></tr>
+    <tr><td><b>Nom complet</b></td><td>{{ applicantFullName | default('') }}</td></tr>
+    <tr><td><b>Motif de la demande</b></td><td>{{ _meta.purpose | default('') }}</td></tr>
+    <tr><td><b>Décision</b></td><td>
+      {% if _meta.officialReviewDecision == 'APPROVE' %}Approuver la demande
+      {% elseif _meta.officialReviewDecision == 'REJECT' %}Rejeter la demande
+      {% else %}{{ _meta.officialReviewDecision | default('') }}{% endif %}
+    </td></tr>
+    <tr><td><b>Motif ou observations</b></td><td>{{ _meta.officialReviewComment | default('') }}</td></tr>
+    <tr><td><b>Date</b></td><td>{{ _generatedAt | date("d/m/Y H:i") }}</td></tr>
+  </table>
+</body>
+</html>

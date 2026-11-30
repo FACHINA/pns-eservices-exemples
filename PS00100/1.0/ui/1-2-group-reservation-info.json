@@ -1,0 +1,178 @@
+{
+  "validation": [
+    {
+      "requiredPaths": [
+        "data.groupName",
+        "data.groupType",
+        "data.groupTicketCount",
+        "metaData.ticketCategory"
+      ],
+      "allowedPaths": [
+        "metaData.submitGroupReservationInfo"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Group information",
+        "fr": "Informations sur le groupe"
+      },
+      "rows": [
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "INDIVIDUAL"
+          },
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "***Reservation type: individual ticket***",
+                "fr": "***Type de réservation : billet individuel***"
+              }
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "GROUP"
+          },
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "***Reservation type: group reservation***",
+                "fr": "***Type de réservation : réservation de groupe***"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "path": "data.groupName",
+              "type": "TEXT",
+              "label": {
+                "en": "Group or organisation name",
+                "fr": "Nom du groupe ou de la structure"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "path": "data.groupType",
+              "type": "SELECT",
+              "label": {
+                "en": "Type of group",
+                "fr": "Type de groupe"
+              },
+              "listValues": [
+                {
+                  "label": {
+                    "en": "Association",
+                    "fr": "Association"
+                  },
+                  "value": "ASSOCIATION"
+                },
+                {
+                  "label": {
+                    "en": "Company",
+                    "fr": "Entreprise"
+                  },
+                  "value": "COMPANY"
+                },
+                {
+                  "label": {
+                    "en": "School or university",
+                    "fr": "École ou université"
+                  },
+                  "value": "SCHOOL"
+                },
+                {
+                  "label": {
+                    "en": "Other",
+                    "fr": "Autre"
+                  },
+                  "value": "OTHER"
+                }
+              ]
+            },
+            {
+              "path": "data.groupTicketCount",
+              "type": "NUMBER",
+              "min": 10,
+              "max": 200,
+              "label": {
+                "en": "Number of tickets (10 to 200)",
+                "fr": "Nombre de places (10 à 200)"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "STATIC_RADIO_LIST",
+              "path": "metaData.ticketCategory",
+              "label": {
+                "en": "Category (group rate on quotation)",
+                "fr": "Catégorie (tarif de groupe sur devis)"
+              },
+              "listValues": [
+                {
+                  "name": {
+                    "en": "Standard",
+                    "fr": "Standard"
+                  },
+                  "id": "STANDARD",
+                  "value": "STANDARD"
+                },
+                {
+                  "name": {
+                    "en": "VIP",
+                    "fr": "VIP"
+                  },
+                  "id": "VIP",
+                  "value": "VIP"
+                }
+              ],
+              "itemIdPath": "id",
+              "children": [
+                {
+                  "type": "TEXT",
+                  "sourcePath": "name"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitGroupReservationInfo",
+              "value": "returnToReservationTypeChoice",
+              "label": {
+                "en": "Back",
+                "fr": "Retour"
+              }
+            },
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitGroupReservationInfo",
+              "value": "goToSessionSelection",
+              "label": {
+                "en": "Next",
+                "fr": "Suivant"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "allowDrafts": false,
+  "validation": [
+    {
+      "requiredPaths": [
+        "metaData.officialTechnicianDecision"
+      ],
+      "allowedPaths": [
+        "metaData.submit",
+        "metaData.officialTechnicianComment"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Ticket issuing",
+        "fr": "Émission des billets"
+      },
+      "rows": [
+        {
+          "fields": [
+            {
+              "type": "STATIC_RADIO_LIST",
+              "path": "metaData.officialTechnicianDecision",
+              "label": {
+                "en": "Decision:",
+                "fr": "Décision prise pour la réservation :"
+              },
+              "listValues": [
+                {
+                  "name": {
+                    "en": "Tickets issued (send to the Head of Service for control)",
+                    "fr": "Billets émis (Transmettre au Chef Service pour contrôle)"
+                  },
+                  "id": "VALID_FOR_CONTROL",
+                  "value": "VALID_FOR_CONTROL"
+                }
+              ],
+              "itemIdPath": "id",
+              "children": [
+                {
+                  "type": "TEXT",
+                  "sourcePath": "name"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "FILE_UPLOAD",
+              "uploadId": "issuedTickets",
+              "fileSizeLimit": "20 MB",
+              "minFileCount": 1,
+              "maxFileCount": 200,
+              "label": {
+                "en": "Issued tickets (one PDF per ticket, with QR code)",
+                "fr": "Billets émis (un PDF par billet, avec QR code)"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "TEXTAREA",
+              "path": "metaData.officialTechnicianComment",
+              "label": {
+                "en": "Comment (required if unfavourable)",
+                "fr": "Observations (obligatoire si défavorable)"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submit",
+              "value": "submit",
+              "label": {
+                "en": "Submit",
+                "fr": "Soumettre"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

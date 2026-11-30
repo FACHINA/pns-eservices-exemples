@@ -1,0 +1,10 @@
+Bonjour ${data.firstName} ${data.lastName},
+
+Votre candidature a bien été reçue. Elle sera examinée par le service des ressources humaines.
+
+Votre numéro de candidature est : ${metaData._appRefId}
+
+<a href="${data.files.baseUrl}/api/portal/shared/files/${data.files.code}">Cliquez ici pour télécharger le récapitulatif de votre candidature et vos pièces jointes</a>
+
+Cordialement,
+Le service des ressources humaines

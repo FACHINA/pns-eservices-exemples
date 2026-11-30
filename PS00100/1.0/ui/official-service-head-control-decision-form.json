@@ -1,0 +1,98 @@
+{
+  "allowDrafts": false,
+  "validation": [
+    {
+      "requiredPaths": [
+        "metaData.officialServiceHeadControlDecision"
+      ],
+      "allowedPaths": [
+        "metaData.submit",
+        "metaData.officialServiceHeadControlComment"
+      ]
+    },
+    {
+      "pathCondition": {
+        "metaData.officialServiceHeadControlDecision": "RETURN_TO_TREATMENT"
+      },
+      "requiredPaths": [
+        "metaData.officialServiceHeadControlDecision",
+        "metaData.officialServiceHeadControlComment"
+      ],
+      "allowedPaths": [
+        "metaData.submit"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Control by the Head of Service",
+        "fr": "Contrôle par le Chef Service"
+      },
+      "rows": [
+        {
+          "fields": [
+            {
+              "type": "STATIC_RADIO_LIST",
+              "path": "metaData.officialServiceHeadControlDecision",
+              "label": {
+                "en": "Decision:",
+                "fr": "Décision prise pour la réservation :"
+              },
+              "listValues": [
+                {
+                  "name": {
+                    "en": "Compliant (send to the Management for approval)",
+                    "fr": "Conforme (Transmettre à la Direction pour validation)"
+                  },
+                  "id": "VALID_FOR_APPROVAL",
+                  "value": "VALID_FOR_APPROVAL"
+                },
+                {
+                  "name": {
+                    "en": "Return to the technical team",
+                    "fr": "Renvoyer à l'Équipe Technique pour correction"
+                  },
+                  "id": "RETURN_TO_TREATMENT",
+                  "value": "RETURN_TO_TREATMENT"
+                }
+              ],
+              "itemIdPath": "id",
+              "children": [
+                {
+                  "type": "TEXT",
+                  "sourcePath": "name"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "TEXTAREA",
+              "path": "metaData.officialServiceHeadControlComment",
+              "label": {
+                "en": "Comment (required if unfavourable)",
+                "fr": "Observations ou motif (obligatoire si défavorable)"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submit",
+              "value": "submit",
+              "label": {
+                "en": "Submit",
+                "fr": "Soumettre"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

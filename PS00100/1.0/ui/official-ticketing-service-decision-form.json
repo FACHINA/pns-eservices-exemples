@@ -1,0 +1,143 @@
+{
+  "allowDrafts": false,
+  "validation": [
+    {
+      "requiredPaths": [
+        "metaData.officialTicketingServiceDecision"
+      ],
+      "allowedPaths": [
+        "metaData.submit",
+        "metaData.officialTicketingServiceComment"
+      ]
+    },
+    {
+      "pathCondition": {
+        "metaData.officialTicketingServiceDecision": "RETURN_TO_CITIZEN"
+      },
+      "requiredPaths": [
+        "metaData.officialTicketingServiceDecision",
+        "metaData.officialTicketingServiceComment"
+      ],
+      "allowedPaths": [
+        "metaData.submit"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Ticketing service analysis",
+        "fr": "Analyse par le Service Billetterie"
+      },
+      "rows": [
+        {
+          "preCondition": {
+            "sourcePath": "metaData.paymentStatus",
+            "value": "NOT_PAID"
+          },
+          "fields": [
+            {
+              "type": "STATIC_RADIO_LIST",
+              "path": "metaData.officialTicketingServiceDecision",
+              "label": {
+                "en": "Decision:",
+                "fr": "Décision prise pour la réservation :"
+              },
+              "listValues": [
+                {
+                  "name": {
+                    "en": "Favourable (send to the Head of Service for a quote)",
+                    "fr": "Favorable (Transmettre au Chef Service pour devis)"
+                  },
+                  "id": "VALID_FOR_ESTIMATION",
+                  "value": "VALID_FOR_ESTIMATION"
+                },
+                {
+                  "name": {
+                    "en": "Return to applicant",
+                    "fr": "Retour au demandeur pour correction"
+                  },
+                  "id": "RETURN_TO_CITIZEN",
+                  "value": "RETURN_TO_CITIZEN"
+                }
+              ],
+              "itemIdPath": "id",
+              "children": [
+                {
+                  "type": "TEXT",
+                  "sourcePath": "name"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.paymentStatus",
+            "value": "PAID"
+          },
+          "fields": [
+            {
+              "type": "STATIC_RADIO_LIST",
+              "path": "metaData.officialTicketingServiceDecision",
+              "label": {
+                "en": "Decision:",
+                "fr": "Décision prise pour la réservation :"
+              },
+              "listValues": [
+                {
+                  "name": {
+                    "en": "Favourable (send to the Head of Service for review)",
+                    "fr": "Favorable (Transmettre au Chef Service pour examen)"
+                  },
+                  "id": "VALID_FOR_REVIEW",
+                  "value": "VALID_FOR_REVIEW"
+                },
+                {
+                  "name": {
+                    "en": "Return to applicant",
+                    "fr": "Retour au demandeur pour correction"
+                  },
+                  "id": "RETURN_TO_CITIZEN",
+                  "value": "RETURN_TO_CITIZEN"
+                }
+              ],
+              "itemIdPath": "id",
+              "children": [
+                {
+                  "type": "TEXT",
+                  "sourcePath": "name"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "TEXTAREA",
+              "path": "metaData.officialTicketingServiceComment",
+              "label": {
+                "en": "Comment (required if unfavourable)",
+                "fr": "Observations (obligatoire si défavorable)"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submit",
+              "value": "submit",
+              "label": {
+                "en": "Submit",
+                "fr": "Soumettre"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

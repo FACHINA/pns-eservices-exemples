@@ -1,0 +1,13 @@
+Bonjour Monsieur / Madame ${data.applicantFullName},
+
+Nous avons bien reçu votre réservation pour l'événement WeLove Eya.
+
+<a href="${data.files.baseUrl}/api/portal/shared/files/${data.files.code}">Cliquez ici pour télécharger le récapitulatif de votre réservation</a>
+
+Votre numéro de réservation est : ${metaData._appRefId}
+
+Pour une réservation de groupe, la billetterie vous enverra un devis par email.
+
+Bien cordialement,
+
+Billetterie WeLove Eya

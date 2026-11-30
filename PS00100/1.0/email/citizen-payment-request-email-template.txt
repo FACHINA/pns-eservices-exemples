@@ -1,0 +1,11 @@
+Bonjour Monsieur / Madame ${data.applicantFullName},
+
+Le devis de votre réservation de groupe ${metaData._appRefId} est disponible.
+
+Montant à payer : ${metaData.applicationPaymentAmount} FCFA
+
+Connectez-vous au portail des services, ouvrez votre réservation et cliquez sur « Cliquer pour payer le devis ». Les places sont confirmées après le paiement.
+
+Bien cordialement,
+
+Billetterie WeLove Eya

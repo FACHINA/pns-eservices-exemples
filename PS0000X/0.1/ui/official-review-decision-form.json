@@ -1,0 +1,54 @@
+{
+  "validation": [
+    {
+      "requiredPaths": ["metaData.officialReviewDecision"],
+      "allowedPaths": ["metaData.submit", "metaData.officialReviewComment"]
+    },
+    {
+      "pathCondition": { "metaData.officialReviewDecision": "REJECT" },
+      "requiredPaths": ["metaData.officialReviewDecision", "metaData.officialReviewComment"],
+      "allowedPaths": ["metaData.submit"]
+    }
+  ],
+  "steps": [
+    {
+      "title": { "en": "Decision", "fr": "Décision de l'agent" },
+      "rows": [
+        {
+          "fields": [
+            {
+              "type": "STATIC_RADIO_LIST",
+              "path": "metaData.officialReviewDecision",
+              "label": { "en": "Decision:", "fr": "Décision :" },
+              "listValues": [
+                { "name": { "en": "Approve", "fr": "Approuver la demande" }, "value": "APPROVE", "id": "APPROVE" },
+                { "name": { "en": "Reject", "fr": "Rejeter la demande" }, "value": "REJECT", "id": "REJECT" }
+              ],
+              "itemIdPath": "id",
+              "children": [{ "type": "TEXT", "sourcePath": "name" }]
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "TEXTAREA",
+              "path": "metaData.officialReviewComment",
+              "label": { "en": "Reason / observations", "fr": "Motif ou observations (obligatoire en cas de rejet)" }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submit",
+              "value": "submit",
+              "label": { "en": "Submit", "fr": "Soumettre" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

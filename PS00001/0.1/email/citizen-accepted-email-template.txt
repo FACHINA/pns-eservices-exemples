@@ -1,0 +1,6 @@
+Bonjour ${data.firstName} ${data.lastName},
+
+Votre candidature ${metaData._appRefId} a été acceptée. Le service des ressources humaines vous contactera pour la suite du recrutement.
+
+Cordialement,
+Le service des ressources humaines

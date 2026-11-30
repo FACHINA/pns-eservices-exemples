@@ -1,0 +1,125 @@
+{
+  "validation": [
+    {
+      "requiredPaths": [
+        "data.attendees",
+        "data.attendees.%i%.fullName"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Attendees",
+        "fr": "Participants"
+      },
+      "rows": [
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "INDIVIDUAL"
+          },
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "***Reservation type: individual ticket***",
+                "fr": "***Type de réservation : billet individuel***"
+              }
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "GROUP"
+          },
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "***Reservation type: group reservation***",
+                "fr": "***Type de réservation : réservation de groupe***"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "data.groupTicketCount",
+              "type": "TEXT",
+              "label": {
+                "en": "Number of tickets booked",
+                "fr": "Nombre de places réservées"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "Enter one line per attendee. Each ticket is issued in the attendee's name.",
+                "fr": "Saisissez une ligne par participant. Chaque billet est émis au nom du participant."
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "path": "data.attendees",
+              "type": "REPEATABLE",
+              "label": {
+                "en": "Attendees",
+                "fr": "Participants"
+              },
+              "children": [
+                {
+                  "path": "fullName",
+                  "type": "TEXT",
+                  "label": {
+                    "en": "Full name",
+                    "fr": "Nom et prénoms"
+                  }
+                },
+                {
+                  "path": "phoneNumber",
+                  "type": "TEXT",
+                  "label": {
+                    "en": "Phone (optional)",
+                    "fr": "Téléphone (facultatif)"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitAttendeesInput",
+              "value": "returnToSessionSelection",
+              "label": {
+                "en": "Back",
+                "fr": "Retour"
+              }
+            },
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitAttendeesInput",
+              "value": "goToApplicantInformationInput",
+              "label": {
+                "en": "Next",
+                "fr": "Suivant"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

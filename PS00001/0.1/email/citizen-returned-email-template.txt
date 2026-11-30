@@ -1,0 +1,10 @@
+Bonjour ${data.firstName} ${data.lastName},
+
+Le service des ressources humaines vous demande de modifier votre candidature ${metaData._appRefId} :
+
+${metaData._comment}
+
+Connectez-vous au portail et ouvrez votre candidature pour la mettre à jour.
+
+Cordialement,
+Le service des ressources humaines

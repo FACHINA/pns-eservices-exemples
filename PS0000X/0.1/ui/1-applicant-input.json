@@ -1,0 +1,87 @@
+{
+  "validation": [
+    {
+      "requiredPaths": [
+        "data.applicantFullName",
+        "data.applicantEmail",
+        "metaData.applicantPhoneNumber",
+        "metaData.purpose"
+      ],
+      "allowedPaths": ["metaData.submitApplicantInput", "metaData.observations"]
+    }
+  ],
+  "steps": [
+    {
+      "title": { "en": "Applicant information", "fr": "Informations du demandeur" },
+      "rows": [
+        {
+          "fields": [
+            {
+              "path": "data.applicantFullName",
+              "type": "TEXT",
+              "label": { "en": "Full name", "fr": "Nom complet" }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "path": "metaData.applicantPhoneNumber",
+              "type": "NUMBER",
+              "label": { "en": "Phone number", "fr": "Téléphone" }
+            },
+            {
+              "path": "data.applicantEmail",
+              "type": "EMAIL",
+              "label": { "en": "Email", "fr": "Email" }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "path": "metaData.purpose",
+              "type": "SELECT",
+              "label": { "en": "Purpose", "fr": "Motif de la demande" },
+              "listValues": [
+                { "label": { "en": "Administrative file", "fr": "Dossier administratif" }, "value": "ADMINISTRATIVE" },
+                { "label": { "en": "Other", "fr": "Autre" }, "value": "OTHER" }
+              ]
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "path": "metaData.observations",
+              "type": "TEXTAREA",
+              "label": { "en": "Observations (optional)", "fr": "Observations (facultatif)" }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "FILE_UPLOAD",
+              "uploadId": "applicant-id-card",
+              "fileSizeLimit": "10 MB",
+              "minFileCount": 1,
+              "maxFileCount": 1,
+              "label": { "en": "Upload your ID card", "fr": "Téléverser votre pièce d'identité" }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "targetPath": "metaData.submitApplicantInput",
+              "value": "goToApplicationOverview",
+              "type": "SUBMIT",
+              "label": { "en": "Next", "fr": "Suivant" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

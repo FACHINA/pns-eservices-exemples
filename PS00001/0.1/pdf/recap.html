@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <style>
+    /* La marge haute laisse la place à l'en-tête de la première page. */
+    body { margin-top: 120px; font-family: Arial, sans-serif; font-size: 11pt; word-wrap: break-word; }
+    h1 { text-align: center; font-size: 18pt; margin-bottom: 4px; }
+    .subtitle { text-align: center; font-weight: bold; margin-bottom: 24px; }
+    h2 { font-size: 12pt; margin: 20px 0 8px; }
+    table { width: 100%; border-collapse: collapse; }
+    td { border: 1px solid #999; padding: 6px; vertical-align: top; }
+    td.label { width: 40%; }
+    td.value { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>RÉCAPITULATIF</h1>
+  <div class="subtitle">Candidature à un poste</div>
+
+  <table>
+    <tr><td class="label">Numéro de suivi</td><td class="value">{{ _meta._appRefId | default('') }}</td></tr>
+    <tr><td class="label">Date</td><td class="value">{{ _generatedAt | date("d F Y", locale='fr') }}</td></tr>
+    <tr><td class="label">Poste visé</td><td class="value">
+      {% if position == 'DEVELOPER' %}Développeur·se
+      {% elseif position == 'NETWORK_ENGINEER' %}Ingénieur·e réseau
+      {% elseif position == 'PROJECT_MANAGER' %}Chef·fe de projet
+      {% elseif position == 'OTHER' %}Autre
+      {% else %}{{ position | default('') }}{% endif %}
+    </td></tr>
+  </table>
+
+  <h2>Identité</h2>
+  <table>
+    <tr><td class="label">Nom</td><td class="value">{{ lastName | default('') }}</td></tr>
+    <tr><td class="label">Prénom(s)</td><td class="value">{{ firstName | default('') }}</td></tr>
+    <tr><td class="label">NPI</td><td class="value">{{ npi | default('') }}</td></tr>
+    <tr><td class="label">Sexe</td><td class="value">
+      {% if gender == 'M' %}Masculin{% elseif gender == 'F' %}Féminin{% else %}{{ gender | default('') }}{% endif %}
+    </td></tr>
+    <tr><td class="label">Date de naissance</td><td class="value">{{ birthDate | default('') }}</td></tr>
+    <tr><td class="label">Lieu de naissance</td><td class="value">{{ birthPlace | default('') }}</td></tr>
+  </table>
+
+  <h2>Adresse et contact</h2>
+  <table>
+    <tr><td class="label">Département</td><td class="value">{{ address.department | default('') }}</td></tr>
+    <tr><td class="label">Commune</td><td class="value">{{ address.commune | default('') }}</td></tr>
+    <tr><td class="label">Quartier ou village</td><td class="value">{{ address.district | default('') }}</td></tr>
+    <tr><td class="label">Carré / maison</td><td class="value">{{ address.house | default('') }}</td></tr>
+    <tr><td class="label">Téléphone</td><td class="value">{{ phoneNumber | default('') }}</td></tr>
+    <tr><td class="label">Email</td><td class="value">{{ email | default('') }}</td></tr>
+  </table>
+
+  <h2>Parcours</h2>
+  <table>
+    <tr><td class="label">Dernier diplôme</td><td class="value">
+      {% if lastDiploma == 'BAC' %}Baccalauréat
+      {% elseif lastDiploma == 'LICENCE' %}Licence
+      {% elseif lastDiploma == 'MASTER' %}Master
+      {% elseif lastDiploma == 'DOCTORAT' %}Doctorat
+      {% else %}{{ lastDiploma | default('') }}{% endif %}
+    </td></tr>
+    <tr><td class="label">Années d'expérience</td><td class="value">{{ experienceYears | default('') }}</td></tr>
+    <tr><td class="label">Poste actuel</td><td class="value">{{ currentPosition | default('') }}</td></tr>
+  </table>
+</body>
+</html>

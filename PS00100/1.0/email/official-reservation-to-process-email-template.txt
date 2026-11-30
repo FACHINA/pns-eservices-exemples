@@ -1,0 +1,7 @@
+Bonjour,
+
+La réservation ${metaData._appRefId} (WeLove Eya) est à traiter.
+
+<a href="${vars.officialPortalBaseUrl}/applications/${vars.applicationId}">Ouvrir la réservation</a>
+
+Billetterie WeLove Eya

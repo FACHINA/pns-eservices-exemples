@@ -1,0 +1,162 @@
+{
+  "allowDrafts": false,
+  "validation": [
+    {
+      "requiredPaths": [
+        "metaData.officialPrevalidationDecision"
+      ],
+      "allowedPaths": [
+        "metaData.submit",
+        "metaData._comment"
+      ]
+    },
+    {
+      "pathCondition": {
+        "metaData.officialPrevalidationDecision": "RETURN_TO_CITIZEN"
+      },
+      "requiredPaths": [
+        "metaData.officialPrevalidationDecision",
+        "metaData._comment"
+      ],
+      "allowedPaths": [
+        "metaData.submit"
+      ]
+    },
+    {
+      "pathCondition": {
+        "metaData.officialPrevalidationDecision": "REJECT"
+      },
+      "requiredPaths": [
+        "metaData.officialPrevalidationDecision",
+        "metaData._comment"
+      ],
+      "allowedPaths": [
+        "metaData.submit"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Pre-validation",
+        "fr": "Prévalidation de la candidature"
+      },
+      "rows": [
+        {
+          "fields": [
+            {
+              "type": "STATIC_RADIO_LIST",
+              "path": "metaData.officialPrevalidationDecision",
+              "label": {
+                "en": "Decision:",
+                "fr": "Décision :"
+              },
+              "itemIdPath": "id",
+              "children": [
+                {
+                  "type": "TEXT",
+                  "sourcePath": "name"
+                }
+              ],
+              "listValues": [
+                {
+                  "name": {
+                    "en": "Accept the application",
+                    "fr": "Accepter la candidature"
+                  },
+                  "id": "ACCEPT",
+                  "value": "ACCEPT"
+                },
+                {
+                  "name": {
+                    "en": "Return to the applicant for changes",
+                    "fr": "Renvoyer au candidat pour modification"
+                  },
+                  "id": "RETURN_TO_CITIZEN",
+                  "value": "RETURN_TO_CITIZEN"
+                },
+                {
+                  "name": {
+                    "en": "Reject the application",
+                    "fr": "Rejeter la candidature"
+                  },
+                  "id": "REJECT",
+                  "value": "REJECT"
+                },
+                {
+                  "name": {
+                    "en": "Regenerate the application summary",
+                    "fr": "Régénérer le récapitulatif de la candidature"
+                  },
+                  "id": "REGENERATE_SUMMARY",
+                  "value": "REGENERATE_SUMMARY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "dataPath": "metaData.officialPrevalidationDecision",
+            "value": "RETURN_TO_CITIZEN"
+          },
+          "fields": [
+            {
+              "path": "metaData._comment",
+              "type": "TEXTAREA",
+              "label": {
+                "en": "Changes to be made",
+                "fr": "Modifications à apporter"
+              }
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "dataPath": "metaData.officialPrevalidationDecision",
+            "value": "REJECT"
+          },
+          "fields": [
+            {
+              "path": "metaData._comment",
+              "type": "TEXTAREA",
+              "label": {
+                "en": "Reason for rejection",
+                "fr": "Motif du rejet"
+              }
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "dataPath": "metaData.officialPrevalidationDecision",
+            "value": "ACCEPT"
+          },
+          "fields": [
+            {
+              "path": "metaData._comment",
+              "type": "TEXTAREA",
+              "label": {
+                "en": "Observations (optional)",
+                "fr": "Observations (facultatif)"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submit",
+              "value": "submit",
+              "label": {
+                "en": "Submit",
+                "fr": "Soumettre"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

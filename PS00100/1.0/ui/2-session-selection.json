@@ -1,0 +1,132 @@
+{
+  "validation": [
+    {
+      "requiredPaths": [
+        "data.session"
+      ],
+      "allowedPaths": [
+        "metaData.submitSessionSelection"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Session",
+        "fr": "Séance"
+      },
+      "rows": [
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "INDIVIDUAL"
+          },
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "***Reservation type: individual ticket***",
+                "fr": "***Type de réservation : billet individuel***"
+              }
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "GROUP"
+          },
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "***Reservation type: group reservation***",
+                "fr": "***Type de réservation : réservation de groupe***"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "path": "data.session",
+              "type": "SELECT",
+              "label": {
+                "en": "Session date",
+                "fr": "Date de la séance"
+              },
+              "listValues": [
+                {
+                  "label": {
+                    "en": "Friday 11 June 2027 – 8 pm",
+                    "fr": "Vendredi 11 juin 2027 – 20 h"
+                  },
+                  "value": "SESSION_FRIDAY"
+                },
+                {
+                  "label": {
+                    "en": "Saturday 12 June 2027 – 8 pm",
+                    "fr": "Samedi 12 juin 2027 – 20 h"
+                  },
+                  "value": "SESSION_SATURDAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "INDIVIDUAL"
+          },
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitSessionSelection",
+              "value": "returnToIndividualTicketSelection",
+              "label": {
+                "en": "Back",
+                "fr": "Retour"
+              }
+            },
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitSessionSelection",
+              "value": "goToApplicantInformationInput",
+              "label": {
+                "en": "Next",
+                "fr": "Suivant"
+              }
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "GROUP"
+          },
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitSessionSelection",
+              "value": "returnToGroupReservationInfo",
+              "label": {
+                "en": "Back",
+                "fr": "Retour"
+              }
+            },
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitSessionSelection",
+              "value": "goToAttendeesInput",
+              "label": {
+                "en": "Next",
+                "fr": "Suivant"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

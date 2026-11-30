@@ -1,0 +1,255 @@
+{
+  "allowDrafts": false,
+  "validation": [
+    {
+      "requiredPaths": [],
+      "allowedPaths": [
+        "metaData.submitReservation"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Summary",
+        "fr": "Récapitulatif de la réservation"
+      },
+      "rows": [
+        {
+          "fields": [
+            {
+              "sourcePath": "metaData.reservationType",
+              "type": "SELECT",
+              "label": {
+                "en": "Reservation type",
+                "fr": "Type de réservation"
+              },
+              "listValues": [
+                {
+                  "label": {
+                    "en": "Individual ticket",
+                    "fr": "Billet individuel"
+                  },
+                  "value": "INDIVIDUAL"
+                },
+                {
+                  "label": {
+                    "en": "Group reservation (10 people or more)",
+                    "fr": "Réservation de groupe (10 personnes ou plus)"
+                  },
+                  "value": "GROUP"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "metaData.ticketCategory",
+              "type": "SELECT",
+              "label": {
+                "en": "Category",
+                "fr": "Catégorie"
+              },
+              "listValues": [
+                {
+                  "label": {
+                    "en": "Standard",
+                    "fr": "Standard"
+                  },
+                  "value": "STANDARD"
+                },
+                {
+                  "label": {
+                    "en": "VIP",
+                    "fr": "VIP"
+                  },
+                  "value": "VIP"
+                }
+              ]
+            },
+            {
+              "sourcePath": "data.session",
+              "type": "SELECT",
+              "label": {
+                "en": "Session",
+                "fr": "Séance"
+              },
+              "listValues": [
+                {
+                  "label": {
+                    "en": "Friday 11 June 2027 – 8 pm",
+                    "fr": "Vendredi 11 juin 2027 – 20 h"
+                  },
+                  "value": "SESSION_FRIDAY"
+                },
+                {
+                  "label": {
+                    "en": "Saturday 12 June 2027 – 8 pm",
+                    "fr": "Samedi 12 juin 2027 – 20 h"
+                  },
+                  "value": "SESSION_SATURDAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "GROUP"
+          },
+          "fields": [
+            {
+              "sourcePath": "data.groupName",
+              "type": "TEXT",
+              "label": {
+                "en": "Group",
+                "fr": "Groupe"
+              }
+            },
+            {
+              "sourcePath": "data.groupTicketCount",
+              "type": "TEXT",
+              "label": {
+                "en": "Number of tickets",
+                "fr": "Nombre de places"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "data.applicantFullName",
+              "type": "TEXT",
+              "label": {
+                "en": "Applicant",
+                "fr": "Demandeur"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "sourcePath": "data.applicantPhoneNumber",
+              "type": "TEXT",
+              "label": {
+                "en": "Phone",
+                "fr": "Téléphone"
+              }
+            },
+            {
+              "sourcePath": "data.applicantEmail",
+              "type": "TEXT",
+              "label": {
+                "en": "Email",
+                "fr": "Email"
+              }
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "INDIVIDUAL"
+          },
+          "fields": [
+            {
+              "sourcePath": "metaData.applicationPaymentAmount",
+              "type": "TEXT",
+              "label": {
+                "en": "Amount to pay (FCFA)",
+                "fr": "Montant à payer (FCFA)"
+              }
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "INDIVIDUAL"
+          },
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "You will be redirected to the payment page. The reservation is submitted once the payment is confirmed.",
+                "fr": "Vous allez être redirigé vers la page de paiement. La réservation est soumise après confirmation du paiement."
+              }
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "GROUP"
+          },
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "Your request will be submitted without payment. The ticket office will send you a quote.",
+                "fr": "Votre demande sera soumise sans paiement. La billetterie vous enverra un devis."
+              }
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "INDIVIDUAL"
+          },
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitReservation",
+              "value": "returnToApplicantInformationInput",
+              "label": {
+                "en": "Back",
+                "fr": "Retour"
+              }
+            },
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitReservation",
+              "value": "goToPaymentProcess",
+              "label": {
+                "en": "Pay and submit",
+                "fr": "Payer et soumettre"
+              }
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "GROUP"
+          },
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitReservation",
+              "value": "returnToApplicantInformationInput",
+              "label": {
+                "en": "Back",
+                "fr": "Retour"
+              }
+            },
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitReservation",
+              "value": "setPaymentToFalse",
+              "label": {
+                "en": "Request a quote",
+                "fr": "Demander un devis"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "allowDrafts": false,
+  "validation": [
+    {
+      "requiredPaths": [
+        "metaData.officialServiceHeadEstimationDecision"
+      ],
+      "allowedPaths": [
+        "metaData.submit",
+        "metaData.officialServiceHeadEstimationComment"
+      ]
+    },
+    {
+      "pathCondition": {
+        "metaData.officialServiceHeadEstimationDecision": "VALID_FOR_PAYMENT"
+      },
+      "requiredPaths": [
+        "metaData.officialServiceHeadEstimationDecision",
+        "metaData.applicationPaymentAmount"
+      ],
+      "allowedPaths": [
+        "metaData.submit",
+        "metaData.officialServiceHeadEstimationComment"
+      ]
+    },
+    {
+      "pathCondition": {
+        "metaData.officialServiceHeadEstimationDecision": "RETURN_TO_CITIZEN"
+      },
+      "requiredPaths": [
+        "metaData.officialServiceHeadEstimationDecision",
+        "metaData.officialServiceHeadEstimationComment"
+      ],
+      "allowedPaths": [
+        "metaData.submit"
+      ]
+    },
+    {
+      "pathCondition": {
+        "metaData.officialServiceHeadEstimationDecision": "REJECT"
+      },
+      "requiredPaths": [
+        "metaData.officialServiceHeadEstimationDecision",
+        "metaData.officialServiceHeadEstimationComment"
+      ],
+      "allowedPaths": [
+        "metaData.submit"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Quote by the Head of Service",
+        "fr": "Devis par le Chef Service"
+      },
+      "rows": [
+        {
+          "fields": [
+            {
+              "type": "STATIC_RADIO_LIST",
+              "path": "metaData.officialServiceHeadEstimationDecision",
+              "label": {
+                "en": "Decision:",
+                "fr": "Décision prise pour la réservation :"
+              },
+              "listValues": [
+                {
+                  "name": {
+                    "en": "Favourable (send the quote to the applicant)",
+                    "fr": "Favorable (Envoyer le devis au demandeur)"
+                  },
+                  "id": "VALID_FOR_PAYMENT",
+                  "value": "VALID_FOR_PAYMENT"
+                },
+                {
+                  "name": {
+                    "en": "Return to applicant",
+                    "fr": "Retour au demandeur pour correction"
+                  },
+                  "id": "RETURN_TO_CITIZEN",
+                  "value": "RETURN_TO_CITIZEN"
+                },
+                {
+                  "name": {
+                    "en": "Reject",
+                    "fr": "Rejeter la réservation"
+                  },
+                  "id": "REJECT",
+                  "value": "REJECT"
+                }
+              ],
+              "itemIdPath": "id",
+              "children": [
+                {
+                  "type": "TEXT",
+                  "sourcePath": "name"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "dataPath": "metaData.officialServiceHeadEstimationDecision",
+            "value": "VALID_FOR_PAYMENT"
+          },
+          "fields": [
+            {
+              "type": "NUMBER",
+              "path": "metaData.applicationPaymentAmount",
+              "min": 1000,
+              "label": {
+                "en": "Quote amount (FCFA)",
+                "fr": "Montant du devis (FCFA)"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "TEXTAREA",
+              "path": "metaData.officialServiceHeadEstimationComment",
+              "label": {
+                "en": "Comment (required if unfavourable)",
+                "fr": "Observations ou motif (obligatoire si défavorable)"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submit",
+              "value": "submit",
+              "label": {
+                "en": "Submit",
+                "fr": "Soumettre"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

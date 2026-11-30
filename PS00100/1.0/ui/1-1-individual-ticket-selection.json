@@ -1,0 +1,123 @@
+{
+  "allowDrafts": false,
+  "validation": [
+    {
+      "requiredPaths": [
+        "metaData.ticketCategory"
+      ],
+      "allowedPaths": [
+        "metaData.submitIndividualTicketSelection"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "en": "Ticket category",
+        "fr": "Catégorie du billet"
+      },
+      "rows": [
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "INDIVIDUAL"
+          },
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "***Reservation type: individual ticket***",
+                "fr": "***Type de réservation : billet individuel***"
+              }
+            }
+          ]
+        },
+        {
+          "preCondition": {
+            "sourcePath": "metaData.reservationType",
+            "value": "GROUP"
+          },
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "***Reservation type: group reservation***",
+                "fr": "***Type de réservation : réservation de groupe***"
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "MARKDOWN_DESCRIPTION",
+              "label": {
+                "en": "One personal ticket per reservation.",
+                "fr": "Un billet nominatif par réservation."
+              }
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "STATIC_RADIO_LIST",
+              "path": "metaData.ticketCategory",
+              "label": {
+                "en": "Category",
+                "fr": "Catégorie"
+              },
+              "listValues": [
+                {
+                  "name": {
+                    "en": "Standard – 5,000 FCFA",
+                    "fr": "Standard – 5 000 FCFA"
+                  },
+                  "id": "STANDARD",
+                  "value": "STANDARD"
+                },
+                {
+                  "name": {
+                    "en": "VIP – 15,000 FCFA",
+                    "fr": "VIP – 15 000 FCFA"
+                  },
+                  "id": "VIP",
+                  "value": "VIP"
+                }
+              ],
+              "itemIdPath": "id",
+              "children": [
+                {
+                  "type": "TEXT",
+                  "sourcePath": "name"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fields": [
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitIndividualTicketSelection",
+              "value": "returnToReservationTypeChoice",
+              "label": {
+                "en": "Back",
+                "fr": "Retour"
+              }
+            },
+            {
+              "type": "SUBMIT",
+              "targetPath": "metaData.submitIndividualTicketSelection",
+              "value": "goToSessionSelection",
+              "label": {
+                "en": "Next",
+                "fr": "Suivant"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

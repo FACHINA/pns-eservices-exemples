@@ -1,0 +1,1 @@
+Votre candidature ${metaData._appRefId} a bien été reçue. Le service des ressources humaines.

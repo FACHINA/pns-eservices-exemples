@@ -1,0 +1,123 @@
+{
+  "serviceId": "PS0000X",
+  "serviceVersion": "0.1",
+  "stages": {
+    "start": {
+      "type": "start",
+      "shortTitle": { "en": "STARTED", "fr": "DÉBUT" },
+      "title": { "en": "Application started", "fr": "Demande initiée" },
+      "pathTitle": { "en": "Continue application", "fr": "Poursuivre la demande" },
+      "permissions": {
+        "type": "meta-array",
+        "actor": "CITIZEN",
+        "metaPathToArray": ["citizen"]
+      },
+      "transitions": { "type": "single", "nextStage": "applicant-input" }
+    },
+
+    "applicant-input": {
+      "type": "ui",
+      "uiConfiguration": "1-applicant-input.json",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": ["submitApplicantInput"],
+        "map": { "goToApplicationOverview": "application-overview" },
+        "onStageException": {}
+      }
+    },
+
+    "application-overview": {
+      "type": "ui",
+      "uiConfiguration": "2-application-overview.json",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": ["submitApplication"],
+        "map": {
+          "submit": "generate-application-summary",
+          "returnToApplicantInput": "applicant-input"
+        },
+        "onStageException": {}
+      }
+    },
+
+    "generate-application-summary": {
+      "type": "gen-document",
+      "template": "application_summary.html",
+      "fileName": "recapitulatif_demande.pdf",
+      "transitions": {
+        "type": "single",
+        "nextStage": "citizen-submitted-email",
+        "onStageException": {
+          "NO_TEMPLATE": "SUBMITTED",
+          "READING_FILE_CONTENT_FAILED": "SUBMITTED",
+          "PERSISTING_FILE_CONTENT_FAILED": "SUBMITTED",
+          "API_EXCEPTION": "SUBMITTED",
+          "CONNECTION_ERROR": "SUBMITTED"
+        }
+      }
+    },
+
+    "citizen-submitted-email": {
+      "type": "email",
+      "bodyTemplatePath": "citizen-submitted-email-template.txt",
+      "targetType": "path-to-email",
+      "targetPath": "data.applicantEmail",
+      "subjectTemplate": "Votre demande d'attestation",
+      "transitions": { "type": "single", "nextStage": "SUBMITTED" }
+    },
+
+    "SUBMITTED": {
+      "type": "main",
+      "shortTitle": { "en": "SUBMITTED", "fr": "SOUMISE" },
+      "title": { "en": "Application submitted", "fr": "La demande a été soumise" },
+      "flags": [],
+      "transitions": [
+        {
+          "id": "OFFICIAL_REVIEW",
+          "nextStage": "official-review-decision",
+          "title": { "en": "Review the application", "fr": "Cliquer pour traiter la demande" },
+          "resultMainStages": ["APPROVED", "REJECTED"],
+          "permissions": {
+            "type": "hardcoded-array",
+            "actor": "OFFICIAL",
+            "array": ["GRP_ACC_XXX_AGENT", "GRP_ACC_ALL"]
+          }
+        }
+      ]
+    },
+
+    "official-review-decision": {
+      "type": "ui",
+      "uiConfiguration": "official-review-decision-form.json",
+      "transitions": { "type": "single", "nextStage": "generate-official-decision-summary" }
+    },
+
+    "generate-official-decision-summary": {
+      "type": "gen-document",
+      "template": "official_decision_summary.html",
+      "fileName": "decision_agent.pdf",
+      "transitions": {
+        "type": "map-by-meta",
+        "metaPathToKey": ["officialReviewDecision"],
+        "map": { "APPROVE": "APPROVED", "REJECT": "REJECTED" },
+        "onStageException": {}
+      }
+    },
+
+    "APPROVED": {
+      "type": "main",
+      "shortTitle": { "en": "APPROVED", "fr": "APPROUVÉE" },
+      "title": { "en": "The application has been approved", "fr": "La demande a été approuvée" },
+      "flags": ["final", "accept"],
+      "transitions": []
+    },
+
+    "REJECTED": {
+      "type": "main",
+      "shortTitle": { "en": "REJECTED", "fr": "REJETÉE" },
+      "title": { "en": "The application has been rejected", "fr": "La demande a été rejetée" },
+      "flags": ["final", "reject"],
+      "transitions": []
+    }
+  }
+}

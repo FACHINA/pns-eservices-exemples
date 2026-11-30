@@ -1,0 +1,7 @@
+Bonjour Monsieur / Madame ${data.applicantFullName},
+
+Nous avons bien reçu votre demande d'attestation.
+
+Votre numéro de demande est : ${metaData._appRefId}
+
+Bien cordialement,
